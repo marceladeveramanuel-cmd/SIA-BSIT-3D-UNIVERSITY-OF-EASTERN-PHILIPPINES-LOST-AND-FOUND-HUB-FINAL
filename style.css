@@ -1,0 +1,72 @@
+:root {
+    --uep-primary: #0047AB;
+    --uep-secondary: #FFD700;
+}
+
+body {
+    background-color: #f8f9fa;
+}
+
+.navbar {
+    background-color: var(--uep-primary) !important;
+}
+
+.btn-primary {
+    background-color: var(--uep-primary);
+    border-color: var(--uep-primary);
+}
+
+.btn-primary:hover {
+    background-color: #003580;
+    border-color: #003580;
+}
+
+.hero-section {
+    background: linear-gradient(rgba(0, 71, 171, 0.8), rgba(0, 71, 171, 0.9)), url('https://via.placeholder.com/1920x600') no-repeat center center;
+    background-size: cover;
+    color: white;
+    padding: 100px 0;
+    margin-bottom: 30px;
+}
+
+.card {
+    transition: transform 0.3s;
+    border: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.item-card-img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.stats-card {
+    border-left: 4px solid var(--uep-primary);
+}
+
+footer {
+    background-color: var(--uep-primary);
+    color: white;
+}
+
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+.alert-custom {
+    border-left: 4px solid;
+}
+
+.search-highlight {
+    background-color: yellow;
+    font-weight: bold;
+}

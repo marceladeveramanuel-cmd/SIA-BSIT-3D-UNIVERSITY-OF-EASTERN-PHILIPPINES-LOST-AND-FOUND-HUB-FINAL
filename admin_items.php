@@ -1,0 +1,515 @@
+<?php
+session_start();
+require_once 'database.php';
+
+// Admin authentication
+if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
+    header('Location: index.php');
+    exit();
+}
+
+// Handle item actions
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['action'])) {
+    $action = $_GET['action'];
+    $id = isset($_GET['id']) ? intval($_GET['id']) : 0;
+    
+    if ($id > 0) {
+        try {
+            switch($action) {
+                case 'approve_item':
+                    $get_sql = "SELECT * FROM Item WHERE id = ?";
+                    $get_stmt = $conn->prepare($get_sql);
+                    $get_stmt->bind_param("i", $id);
+                    $get_stmt->execute();
+                    $item_result = $get_stmt->get_result();
+                    
+                    if ($item_row = $item_result->fetch_assoc()) {
+                        $description = strtolower($item_row['description']);
+                        $title = strtolower($item_row['title']);
+                        $new_status = (strpos($description, 'lost') !== false || strpos($title, 'lost') !== false) ? 'lost' : 'found';
+                        
+                        $sql = "UPDATE Item SET status = ? WHERE id = ?";
+                        $stmt = $conn->prepare($sql);
+                        $stmt->bind_param("si", $new_status, $id);
+                        $stmt->execute();
+                        $_SESSION['success'] = "✅ Item approved as '$new_status'!";
+                    }
+                    break;
+                    
+                case 'reject_item':
+                    $sql = "UPDATE Item SET status = 'rejected' WHERE id = ?";
+                    $stmt = $conn->prepare($sql);
+                    $stmt->bind_param("i", $id);
+                    $stmt->execute();
+                    $_SESSION['success'] = "❌ Item rejected!";
+                    break;
+                    
+                case 'delete_item':
+                    // Delete claims first
+                    $delete_claims_sql = "DELETE FROM Claim WHERE item_id = ?";
+                    $delete_claims_stmt = $conn->prepare($delete_claims_sql);
+                    $delete_claims_stmt->bind_param("i", $id);
+                    $delete_claims_stmt->execute();
+                    
+                    // Then delete the item
+                    $sql = "DELETE FROM Item WHERE id = ?";
+                    $stmt = $conn->prepare($sql);
+                    $stmt->bind_param("i", $id);
+                    $stmt->execute();
+                    $_SESSION['success'] = "🗑️ Item deleted!";
+                    break;
+                    
+                case 'mark_claimed':
+                    $sql = "UPDATE Item SET status = 'claimed' WHERE id = ?";
+                    $stmt = $conn->prepare($sql);
+                    $stmt->bind_param("i", $id);
+                    $stmt->execute();
+                    $_SESSION['success'] = "🎉 Item marked as claimed!";
+                    break;
+            }
+            
+            header('Location: admin_items.php');
+            exit();
+            
+        } catch (Exception $e) {
+            $_SESSION['error'] = "❌ Action failed: " . $e->getMessage();
+            header('Location: admin_items.php');
+            exit();
+        }
+    }
+}
+
+// Get filter parameters
+$status_filter = $_GET['status'] ?? 'all';
+$category_filter = $_GET['category'] ?? 'all';
+
+// Build query with filters
+$sql = "SELECT i.*, u.username, c.name as category_name 
+        FROM Item i 
+        JOIN User u ON i.user_id = u.id 
+        LEFT JOIN Category c ON i.category_id = c.id 
+        WHERE 1=1";
+
+$params = [];
+$types = '';
+
+if ($status_filter !== 'all') {
+    $sql .= " AND i.status = ?";
+    $params[] = $status_filter;
+    $types .= 's';
+}
+
+if ($category_filter !== 'all') {
+    $sql .= " AND c.name = ?";
+    $params[] = $category_filter;
+    $types .= 's';
+}
+
+$sql .= " ORDER BY i.created_at DESC";
+
+$stmt = $conn->prepare($sql);
+if (!empty($params)) {
+    $stmt->bind_param($types, ...$params);
+}
+$stmt->execute();
+$result = $stmt->get_result();
+
+$items = [];
+if ($result && $result->num_rows > 0) {
+    while($row = $result->fetch_assoc()) {
+        $items[] = $row;
+    }
+}
+
+// Get statistics
+$stats = [
+    'total' => 0,
+    'pending' => 0,
+    'lost' => 0,
+    'found' => 0,
+    'claimed' => 0,
+    'rejected' => 0
+];
+
+$sql = "SELECT COUNT(*) as count FROM Item";
+$result = $conn->query($sql);
+if ($result) $stats['total'] = $result->fetch_assoc()['count'];
+
+$sql = "SELECT COUNT(*) as count FROM Item WHERE status = 'pending'";
+$result = $conn->query($sql);
+if ($result) $stats['pending'] = $result->fetch_assoc()['count'];
+
+$sql = "SELECT COUNT(*) as count FROM Item WHERE status = 'lost'";
+$result = $conn->query($sql);
+if ($result) $stats['lost'] = $result->fetch_assoc()['count'];
+
+$sql = "SELECT COUNT(*) as count FROM Item WHERE status = 'found'";
+$result = $conn->query($sql);
+if ($result) $stats['found'] = $result->fetch_assoc()['count'];
+
+$sql = "SELECT COUNT(*) as count FROM Item WHERE status = 'claimed'";
+$result = $conn->query($sql);
+if ($result) $stats['claimed'] = $result->fetch_assoc()['count'];
+
+$sql = "SELECT COUNT(*) as count FROM Item WHERE status = 'rejected'";
+$result = $conn->query($sql);
+if ($result) $stats['rejected'] = $result->fetch_assoc()['count'];
+
+// Get categories for filter
+$categories = [];
+$cat_sql = "SELECT DISTINCT name FROM Category ORDER BY name";
+$cat_result = $conn->query($cat_sql);
+if ($cat_result && $cat_result->num_rows > 0) {
+    while($row = $cat_result->fetch_assoc()) {
+        $categories[] = $row['name'];
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Items - Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #34495e;
+            --accent: #3498db;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --info: #17a2b8;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .admin-container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stats-card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .stats-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .badge {
+            font-weight: 500;
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+        }
+        
+        .stats-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .filter-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+        
+        .status-pending { background: var(--warning); }
+        .status-lost { background: var(--danger); }
+        .status-found { background: var(--success); }
+        .status-claimed { background: var(--info); }
+        .status-rejected { background: var(--secondary); }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, var(--primary), var(--secondary));">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.php">
+                <i class="fas fa-search me-2"></i>UEP Lost & Found
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link mx-2" href="admin.php">
+                    <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                </a>
+                <a class="nav-link mx-2" href="admin_users.php">
+                    <i class="fas fa-users me-1"></i>Users
+                </a>
+                <a class="nav-link mx-2 active" href="admin_items.php">
+                    <i class="fas fa-boxes me-1"></i>Items
+                </a>
+                <a class="nav-link mx-2" href="admin_categories.php">
+                    <i class="fas fa-tags me-1"></i>Categories
+                </a>
+                <span class="nav-link mx-2 text-warning">
+                    <i class="fas fa-crown me-1"></i><?php echo htmlspecialchars($_SESSION['username']); ?>
+                </span>
+                <a class="nav-link mx-2" href="logout.php">
+                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="admin-container">
+            <div class="p-4">
+                <!-- Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="fw-bold" style="color: var(--primary);">
+                            <i class="fas fa-boxes me-2"></i>Item Management
+                        </h2>
+                        <p class="text-muted mb-0">Manage all lost and found items</p>
+                    </div>
+                    <div class="text-end">
+                        <span class="badge bg-primary fs-6"><?php echo $stats['total']; ?> Items</span>
+                    </div>
+                </div>
+
+                <!-- Success/Error Messages -->
+                <?php if (isset($_SESSION['success'])): ?>
+                    <div class="alert alert-success alert-dismissible fade show">
+                        <i class="fas fa-check-circle me-2"></i><?php echo $_SESSION['success']; unset($_SESSION['success']); ?>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                <?php endif; ?>
+                
+                <?php if (isset($_SESSION['error'])): ?>
+                    <div class="alert alert-danger alert-dismissible fade show">
+                        <i class="fas fa-exclamation-triangle me-2"></i><?php echo $_SESSION['error']; unset($_SESSION['error']); ?>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                <?php endif; ?>
+
+                <!-- Item Statistics -->
+                <div class="row mb-4">
+                    <div class="col-md-2 col-6 mb-3">
+                        <div class="card stats-card h-100">
+                            <div class="card-body text-center p-3">
+                                <i class="fas fa-boxes fa-lg text-primary mb-2"></i>
+                                <div class="stats-number"><?php echo $stats['total']; ?></div>
+                                <p class="text-muted small mb-0">Total</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-6 mb-3">
+                        <div class="card stats-card h-100">
+                            <div class="card-body text-center p-3">
+                                <i class="fas fa-clock fa-lg text-warning mb-2"></i>
+                                <div class="stats-number"><?php echo $stats['pending']; ?></div>
+                                <p class="text-muted small mb-0">Pending</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-6 mb-3">
+                        <div class="card stats-card h-100">
+                            <div class="card-body text-center p-3">
+                                <i class="fas fa-exclamation-circle fa-lg text-danger mb-2"></i>
+                                <div class="stats-number"><?php echo $stats['lost']; ?></div>
+                                <p class="text-muted small mb-0">Lost</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-6 mb-3">
+                        <div class="card stats-card h-100">
+                            <div class="card-body text-center p-3">
+                                <i class="fas fa-hand-holding-heart fa-lg text-success mb-2"></i>
+                                <div class="stats-number"><?php echo $stats['found']; ?></div>
+                                <p class="text-muted small mb-0">Found</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-6 mb-3">
+                        <div class="card stats-card h-100">
+                            <div class="card-body text-center p-3">
+                                <i class="fas fa-trophy fa-lg text-info mb-2"></i>
+                                <div class="stats-number"><?php echo $stats['claimed']; ?></div>
+                                <p class="text-muted small mb-0">Claimed</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2 col-6 mb-3">
+                        <div class="card stats-card h-100">
+                            <div class="card-body text-center p-3">
+                                <i class="fas fa-times-circle fa-lg text-secondary mb-2"></i>
+                                <div class="stats-number"><?php echo $stats['rejected']; ?></div>
+                                <p class="text-muted small mb-0">Rejected</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="card filter-card mb-4">
+                    <div class="card-body">
+                        <form method="GET" class="row g-3 align-items-center">
+                            <div class="col-md-4">
+                                <label class="form-label">Status:</label>
+                                <select name="status" class="form-select">
+                                    <option value="all" <?php echo $status_filter === 'all' ? 'selected' : ''; ?>>All Status</option>
+                                    <option value="pending" <?php echo $status_filter === 'pending' ? 'selected' : ''; ?>>Pending</option>
+                                    <option value="lost" <?php echo $status_filter === 'lost' ? 'selected' : ''; ?>>Lost</option>
+                                    <option value="found" <?php echo $status_filter === 'found' ? 'selected' : ''; ?>>Found</option>
+                                    <option value="claimed" <?php echo $status_filter === 'claimed' ? 'selected' : ''; ?>>Claimed</option>
+                                    <option value="rejected" <?php echo $status_filter === 'rejected' ? 'selected' : ''; ?>>Rejected</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Category:</label>
+                                <select name="category" class="form-select">
+                                    <option value="all" <?php echo $category_filter === 'all' ? 'selected' : ''; ?>>All Categories</option>
+                                    <?php foreach ($categories as $category): ?>
+                                        <option value="<?php echo htmlspecialchars($category); ?>" <?php echo $category_filter === $category ? 'selected' : ''; ?>>
+                                            <?php echo htmlspecialchars($category); ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">&nbsp;</label>
+                                <div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-filter me-1"></i> Apply Filters
+                                    </button>
+                                    <a href="admin_items.php" class="btn btn-outline-secondary">
+                                        <i class="fas fa-times me-1"></i> Clear
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Items Table -->
+                <div class="card">
+                    <div class="card-header text-white" style="background: linear-gradient(135deg, var(--success), #229954);">
+                        <h5 class="mb-0"><i class="fas fa-list me-2"></i>Items List</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Item</th>
+                                        <th>Category</th>
+                                        <th>Reporter</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php if (!empty($items)): ?>
+                                        <?php foreach ($items as $item): 
+                                            $status_class = "status-{$item['status']}";
+                                        ?>
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <img src="<?php echo $item['image'] ? 'uploads/' . htmlspecialchars($item['image']) : 'https://via.placeholder.com/60x60/6c757d/ffffff?text=📷'; ?>" 
+                                                         class="item-image me-3" 
+                                                         alt="<?php echo htmlspecialchars($item['title']); ?>">
+                                                    <div>
+                                                        <strong class="d-block"><?php echo htmlspecialchars($item['title']); ?></strong>
+                                                        <small class="text-muted"><?php echo htmlspecialchars(substr($item['description'], 0, 50)); ?>...</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-secondary"><?php echo htmlspecialchars($item['category_name'] ?? 'Uncategorized'); ?></span>
+                                            </td>
+                                            <td><?php echo htmlspecialchars($item['username']); ?></td>
+                                            <td>
+                                                <span class="badge <?php echo $status_class; ?>">
+                                                    <?php echo ucfirst($item['status']); ?>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                <small class="text-muted">
+                                                    <?php echo date('M j, Y', strtotime($item['created_at'])); ?>
+                                                </small>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group-vertical btn-group-sm">
+                                                    <a href="item_details.php?id=<?php echo $item['id']; ?>" 
+                                                       class="btn btn-info btn-sm mb-1" target="_blank">
+                                                        <i class="fas fa-eye me-1"></i>View
+                                                    </a>
+                                                    <?php if ($item['status'] === 'pending'): ?>
+                                                        <a href="admin_items.php?action=approve_item&id=<?php echo $item['id']; ?>" 
+                                                           class="btn btn-success btn-sm mb-1"
+                                                           onclick="return confirm('Approve this item?')">
+                                                            <i class="fas fa-check me-1"></i>Approve
+                                                        </a>
+                                                        <a href="admin_items.php?action=reject_item&id=<?php echo $item['id']; ?>" 
+                                                           class="btn btn-danger btn-sm"
+                                                           onclick="return confirm('Reject this item?')">
+                                                            <i class="fas fa-times me-1"></i>Reject
+                                                        </a>
+                                                    <?php elseif ($item['status'] === 'lost' || $item['status'] === 'found'): ?>
+                                                        <a href="admin_items.php?action=mark_claimed&id=<?php echo $item['id']; ?>" 
+                                                           class="btn btn-info btn-sm mb-1"
+                                                           onclick="return confirm('Mark this item as claimed?')">
+                                                            <i class="fas fa-trophy me-1"></i>Mark Claimed
+                                                        </a>
+                                                    <?php endif; ?>
+                                                    <a href="admin_items.php?action=delete_item&id=<?php echo $item['id']; ?>" 
+                                                       class="btn btn-outline-danger btn-sm mt-1"
+                                                       onclick="return confirm('Delete this item permanently?')">
+                                                        <i class="fas fa-trash me-1"></i>Delete
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <?php endforeach; ?>
+                                    <?php else: ?>
+                                        <tr>
+                                            <td colspan="6" class="text-center py-4">
+                                                <i class="fas fa-box-open fa-3x text-muted mb-3"></i>
+                                                <p class="text-muted">No items found matching your criteria.</p>
+                                            </td>
+                                        </tr>
+                                    <?php endif; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center text-white py-3 mt-3">
+        <p class="mb-0 small">&copy; 2024 UEP Lost and Found Hub - Item Management</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

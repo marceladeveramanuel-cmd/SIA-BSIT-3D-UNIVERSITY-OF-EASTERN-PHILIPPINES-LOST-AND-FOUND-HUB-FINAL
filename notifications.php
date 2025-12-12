@@ -44,18 +44,28 @@ $notifications = getUserNotifications($user_id, 50);
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #667eea;
-            --secondary-color: #764ba2;
-            --success-color: #28a745;
-            --danger-color: #dc3545;
-            --warning-color: #ffc107;
-            --info-color: #17a2b8;
-            --light-bg: #f8f9fa;
-            --card-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            --pastel-pink: #ffd6e7;
+            --pastel-blue: #d6eaff;
+            --pastel-lavender: #e6d6ff;
+            --pastel-mint: #d6ffe7;
+            --pastel-peach: #ffe8d6;
+            --soft-pink: #ffcce6;
+            --soft-blue: #b3d9ff;
+            --light-pink: #fff0f5;
+            --light-blue: #f0f8ff;
+            --dark-text: #5a5a5a;
+            --accent-pink: #ff6b9d;
+            --accent-blue: #4a90e2;
+            --accent-purple: #9d6bff;
+            --success-green: #51cf66;
+            --warning-yellow: #ffc107;
+            --danger-red: #ff6b6b;
+            --info-teal: #17a2b8;
+            --dark-bg: #2c3e50;
         }
         
         body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            background: var(--light-pink);
             min-height: 100vh;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
@@ -66,7 +76,7 @@ $notifications = getUserNotifications($user_id, 50);
         }
         
         .notification-header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-blue) 100%);
             color: white;
             border-radius: 15px 15px 0 0;
             padding: 2rem;
@@ -88,7 +98,7 @@ $notifications = getUserNotifications($user_id, 50);
         .notification-item {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             border: none;
-            border-left: 5px solid var(--primary-color);
+            border-left: 5px solid var(--accent-pink);
             margin-bottom: 1px;
             border-radius: 0;
             position: relative;
@@ -103,7 +113,7 @@ $notifications = getUserNotifications($user_id, 50);
             top: 0;
             bottom: 0;
             width: 0;
-            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1));
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 157, 0.1));
             transition: width 0.3s ease;
         }
         
@@ -118,31 +128,31 @@ $notifications = getUserNotifications($user_id, 50);
         }
         
         .notification-unread {
-            background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
-            border-left-color: var(--primary-color);
+            background: linear-gradient(135deg, #ffffff 0%, var(--light-pink) 100%);
+            border-left-color: var(--accent-pink);
             font-weight: 600;
         }
         
         .notification-read {
             background: #ffffff;
-            border-left-color: #e9ecef;
+            border-left-color: var(--pastel-blue);
             opacity: 0.9;
         }
         
         .notification-type-claim_approved {
-            border-left-color: var(--success-color) !important;
+            border-left-color: var(--success-green) !important;
         }
         
         .notification-type-claim_rejected {
-            border-left-color: var(--danger-color) !important;
+            border-left-color: var(--danger-red) !important;
         }
         
         .notification-type-new_message {
-            border-left-color: var(--info-color) !important;
+            border-left-color: var(--info-teal) !important;
         }
         
         .notification-type-system {
-            border-left-color: var(--warning-color) !important;
+            border-left-color: var(--warning-yellow) !important;
         }
         
         .notification-badge {
@@ -151,7 +161,7 @@ $notifications = getUserNotifications($user_id, 50);
         }
         
         .admin-badge {
-            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-purple) 100%);
             color: white;
             font-size: 0.7rem;
             padding: 0.2rem 0.5rem;
@@ -177,7 +187,7 @@ $notifications = getUserNotifications($user_id, 50);
         .notification-card {
             border: none;
             border-radius: 15px;
-            box-shadow: var(--card-shadow);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
             overflow: hidden;
             background: white;
         }
@@ -194,22 +204,22 @@ $notifications = getUserNotifications($user_id, 50);
         }
         
         .icon-claim_approved {
-            background: linear-gradient(135deg, var(--success-color), #20c997);
+            background: linear-gradient(135deg, var(--success-green), #20c997);
             color: white;
         }
         
         .icon-claim_rejected {
-            background: linear-gradient(135deg, var(--danger-color), #e83e8c);
+            background: linear-gradient(135deg, var(--danger-red), #e83e8c);
             color: white;
         }
         
         .icon-new_message {
-            background: linear-gradient(135deg, var(--info-color), #6f42c1);
+            background: linear-gradient(135deg, var(--info-teal), #6f42c1);
             color: white;
         }
         
         .icon-system {
-            background: linear-gradient(135deg, var(--warning-color), #fd7e14);
+            background: linear-gradient(135deg, var(--warning-yellow), #fd7e14);
             color: white;
         }
         
@@ -239,10 +249,10 @@ $notifications = getUserNotifications($user_id, 50);
             width: 60px;
             height: 60px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-blue));
             color: white;
             border: none;
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
@@ -252,19 +262,19 @@ $notifications = getUserNotifications($user_id, 50);
         
         .floating-btn:hover {
             transform: translateY(-3px) scale(1.1);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.6);
             color: white;
         }
         
         .notification-title {
             font-size: 1.1rem;
             font-weight: 600;
-            color: #2c3e50;
+            color: var(--dark-text);
             margin-bottom: 0.5rem;
         }
         
         .notification-message {
-            color: #5a6c7d;
+            color: var(--dark-text);
             line-height: 1.5;
             margin-bottom: 0.75rem;
         }
@@ -275,11 +285,12 @@ $notifications = getUserNotifications($user_id, 50);
         }
         
         .stats-card {
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-blue));
             color: white;
             border-radius: 12px;
             padding: 1.5rem;
             margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
         
         /* Expandable notification styles */
@@ -295,7 +306,7 @@ $notifications = getUserNotifications($user_id, 50);
             max-height: 0;
             overflow: hidden;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            background: linear-gradient(135deg, var(--light-pink), var(--pastel-blue));
         }
         
         .notification-details.expanded {
@@ -358,14 +369,114 @@ $notifications = getUserNotifications($user_id, 50);
         }
         
         .chevron-btn:hover {
-            color: var(--primary-color);
+            color: var(--accent-pink);
             transform: scale(1.1);
+        }
+        
+        /* Button Colors */
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-green) 0%, #27ae60 100%);
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #2980b9 100%);
+            border: none;
+        }
+        
+        .btn-outline-secondary {
+            color: #6c757d;
+            border-color: #6c757d;
+        }
+        
+        .btn-outline-secondary:hover {
+            background: #6c757d;
+            color: white;
+        }
+        
+        /* Badge Colors */
+        .badge.bg-primary {
+            background-color: var(--accent-blue) !important;
+        }
+        
+        .badge.bg-secondary {
+            background-color: #6c757d !important;
+        }
+        
+        .badge.bg-danger {
+            background-color: var(--danger-red) !important;
+        }
+        
+        .badge.bg-success {
+            background-color: var(--success-green) !important;
+        }
+        
+        /* Alert Colors */
+        .alert-success {
+            background: linear-gradient(135deg, var(--pastel-mint), #e9f9ee);
+            border-color: var(--success-green);
+            color: var(--dark-text);
+        }
+        
+        /* Text Colors */
+        .text-muted {
+            color: #6c757d !important;
+        }
+        
+        .text-warning {
+            color: var(--warning-yellow) !important;
+        }
+        
+        .text-success {
+            color: var(--success-green) !important;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: var(--dark-bg) !important;
+        }
+        
+        .navbar-dark .navbar-brand {
+            color: white !important;
+            font-weight: 700;
+        }
+        
+        .navbar-dark .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+        
+        .navbar-dark .nav-link:hover {
+            color: var(--accent-pink) !important;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-bg) !important;
+            margin-top: 3rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .notification-preview {
+                padding: 1rem;
+            }
+            
+            .stats-card {
+                padding: 1rem;
+            }
+            
+            .notification-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
         }
     </style>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow">
         <div class="container">
             <a class="navbar-brand fw-bold d-flex align-items-center nav-brand" href="index.php">
                 <i class="fas fa-search-location me-2 fa-beat" style="--fa-beat-scale: 1.1;"></i>
@@ -448,7 +559,7 @@ $notifications = getUserNotifications($user_id, 50);
                         <p class="mb-0 opacity-75">Click on any notification to expand and view details</p>
                     </div>
                     <div class="col-md-4 text-end">
-                        <div class="d-inline-block bg-white bg-opacity-20 p-3 rounded">
+                        <div class="d-inline-block" style="background: rgba(255, 255, 255, 0.2); padding: 1rem; border-radius: 10px;">
                             <h4 class="mb-0 fw-bold"><?php echo $total_count; ?></h4>
                             <small>Total Notifications</small>
                         </div>
@@ -636,11 +747,11 @@ $notifications = getUserNotifications($user_id, 50);
         </a>
     </div>
 
-    <footer class="bg-dark text-white py-4 mt-5">
+    <footer class="text-white py-4 mt-5">
         <div class="container text-center">
             <p class="mb-0">
                 <i class="fas fa-search-location me-2"></i>
-                UEP Lost and Found Hub &copy; 2024. All rights reserved.
+                UEP Lost and Found Hub &copy; 2025. All rights reserved.
             </p>
         </div>
     </footer>
@@ -747,6 +858,18 @@ $notifications = getUserNotifications($user_id, 50);
             
             // Real-time notification count update
             setInterval(updateNotificationCount, 30000);
+            
+            // Add click animation to buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const btn = e.currentTarget;
+                    btn.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        btn.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
         });
     </script>
 </body>

@@ -280,18 +280,33 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #667eea;
-            --secondary-color: #764ba2;
-            --success-color: #28a745;
-            --danger-color: #dc3545;
-            --warning-color: #ffc107;
-            --info-color: #17a2b8;
-            --dark-color: #343a40;
-            --light-color: #f8f9fa;
+            --pastel-pink: #ffd6e7;
+            --pastel-blue: #d6eaff;
+            --pastel-lavender: #e6d6ff;
+            --pastel-mint: #d6ffe7;
+            --pastel-peach: #ffe8d6;
+            --soft-pink: #ffcce6;
+            --soft-blue: #b3d9ff;
+            --light-pink: #fff0f5;
+            --light-blue: #f0f8ff;
+            --dark-text: #5a5a5a;
+            --accent-pink: #ff6b9d;
+            --accent-blue: #4a90e2;
+            --accent-purple: #9d6bff;
+            --success-green: #51cf66;
+            --warning-yellow: #ffc107;
+            --danger-red: #ff6b6b;
+            --info-teal: #17a2b8;
+            --dark-bg: #2c3e50;
+        }
+        
+        body {
+            background: var(--light-pink);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
         .hero-section {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-blue) 100%);
             color: white;
             padding: 4rem 0;
             margin-bottom: 3rem;
@@ -316,6 +331,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             border-radius: 12px;
             transition: all 0.3s ease;
             margin-bottom: 1.5rem;
+            background: white;
         }
         
         .card:hover {
@@ -331,23 +347,37 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
         
         .nav-link:hover {
-            color: var(--warning-color) !important;
+            color: var(--accent-pink) !important;
             background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .navbar {
+            background: var(--dark-bg) !important;
+        }
+        
+        .navbar-dark .navbar-brand {
+            color: white !important;
+            font-weight: 700;
+        }
+        
+        .navbar-dark .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
         }
         
         .stats-card {
             border-radius: 12px;
             transition: all 0.3s ease;
             border-left: 4px solid transparent;
+            background: white;
         }
         
         .stats-card:hover {
-            border-left-color: var(--primary-color);
-            background-color: #f8f9fa;
+            border-left-color: var(--accent-pink);
+            background-color: var(--light-pink);
         }
         
         .admin-badge {
-            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-purple) 100%);
             color: white;
             font-size: 0.7rem;
             padding: 0.2rem 0.5rem;
@@ -358,6 +388,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             position: relative;
             padding-bottom: 1rem;
             margin-bottom: 2rem;
+            color: var(--dark-text);
         }
         
         .section-title::after {
@@ -367,7 +398,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             left: 0;
             width: 60px;
             height: 3px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-blue));
             border-radius: 2px;
         }
         
@@ -381,7 +412,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
         
         .profile-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-blue) 100%);
             color: white;
             padding: 2rem;
             border-radius: 15px;
@@ -392,7 +423,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             width: 120px;
             height: 120px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
             display: flex;
             align-items: center;
             justify-content: center;
@@ -418,7 +449,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             width: 35px;
             height: 35px;
             border-radius: 50%;
-            background: var(--primary-color);
+            background: var(--accent-blue);
             color: white;
             border: 2px solid white;
             display: flex;
@@ -429,7 +460,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
         
         .avatar-upload-btn:hover {
-            background: var(--secondary-color);
+            background: var(--accent-pink);
             transform: scale(1.1);
         }
         
@@ -441,12 +472,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
         
         .form-control:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.25);
         }
         
+        /* Buttons */
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #2980b9 100%);
             border: none;
             border-radius: 10px;
             padding: 12px 30px;
@@ -455,12 +487,38 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
         
         .btn-primary:hover {
+            background: linear-gradient(135deg, #2980b9 0%, var(--accent-blue) 100%);
             transform: translateY(-2px);
-            box-shadow: 0 0.5rem 1.5rem rgba(102, 126, 234, 0.4);
+            box-shadow: 0 0.5rem 1.5rem rgba(74, 144, 226, 0.4);
+        }
+        
+        .btn-outline-primary {
+            color: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--accent-blue);
+            color: white;
+        }
+        
+        .btn-outline-danger {
+            color: var(--danger-red);
+            border-color: var(--danger-red);
+        }
+        
+        .btn-outline-danger:hover {
+            background: var(--danger-red);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-green) 0%, #27ae60 100%);
+            border: none;
         }
         
         .activity-item {
-            border-left: 3px solid var(--primary-color);
+            border-left: 3px solid var(--accent-blue);
             padding-left: 1rem;
             margin-bottom: 1rem;
         }
@@ -478,11 +536,124 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             margin: 10px 0;
             display: none;
         }
+        
+        /* Card Headers */
+        .card-header.bg-primary {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #2980b9 100%) !important;
+        }
+        
+        .card-header.bg-info {
+            background: linear-gradient(135deg, var(--info-teal) 0%, #138496 100%) !important;
+        }
+        
+        .card-header.bg-success {
+            background: linear-gradient(135deg, var(--success-green) 0%, #27ae60 100%) !important;
+        }
+        
+        /* Badge Colors */
+        .badge.bg-primary {
+            background-color: var(--accent-blue) !important;
+        }
+        
+        .badge.bg-secondary {
+            background-color: #6c757d !important;
+        }
+        
+        .badge.bg-warning {
+            background-color: var(--warning-yellow) !important;
+            color: black;
+        }
+        
+        .badge.bg-success {
+            background-color: var(--success-green) !important;
+        }
+        
+        .badge.bg-danger {
+            background-color: var(--danger-red) !important;
+        }
+        
+        /* Alert Colors */
+        .alert-success {
+            background: linear-gradient(135deg, var(--pastel-mint), #e9f9ee);
+            border-color: var(--success-green);
+            color: var(--dark-text);
+        }
+        
+        .alert-danger {
+            background: linear-gradient(135deg, #ffeaea, #ffcccc);
+            border-color: var(--danger-red);
+            color: var(--dark-text);
+        }
+        
+        /* Text Colors */
+        .text-primary {
+            color: var(--accent-blue) !important;
+        }
+        
+        .text-success {
+            color: var(--success-green) !important;
+        }
+        
+        .text-danger {
+            color: var(--danger-red) !important;
+        }
+        
+        .text-warning {
+            color: var(--warning-yellow) !important;
+        }
+        
+        .text-info {
+            color: var(--info-teal) !important;
+        }
+        
+        .text-muted {
+            color: #6c757d !important;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-bg) !important;
+            margin-top: 3rem;
+        }
+        
+        /* Stats Card Border Colors */
+        .border-start.border-danger {
+            border-color: var(--danger-red) !important;
+        }
+        
+        .border-start.border-success {
+            border-color: var(--success-green) !important;
+        }
+        
+        .border-start.border-primary {
+            border-color: var(--accent-blue) !important;
+        }
+        
+        .border-start.border-warning {
+            border-color: var(--warning-yellow) !important;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 2rem 0;
+            }
+            
+            .avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+            
+            .card-body {
+                padding: 1rem;
+            }
+        }
     </style>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
             <a class="navbar-brand fw-bold d-flex align-items-center" href="index.php">
                 <i class="fas fa-search-location me-2 fa-beat" style="--fa-beat-scale: 1.1;"></i>
@@ -859,7 +1030,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     </div>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white mt-5 py-5">
+    <footer class="text-white py-5 mt-5">
         <div class="container">
             <div class="row">
                 <div class="col-md-4 mb-4">
@@ -899,7 +1070,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <hr class="my-4 bg-secondary">
             <div class="row align-items-center">
                 <div class="col-md-6">
-                    <p class="text-muted mb-0">&copy; 2024 UEP Lost and Found Hub. All rights reserved.</p>
+                    <p class="text-muted mb-0">&copy; 2025 UEP Lost and Found Hub. All rights reserved.</p>
                 </div>
                 <div class="col-md-6 text-md-end">
                     <p class="text-muted mb-0">Made with <i class="fas fa-heart text-danger"></i> for the UEP Community</p>

@@ -180,29 +180,217 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
+        :root {
+            --pastel-pink: #ffd1dc;
+            --pastel-blue: #a7c7e7;
+            --soft-pink: #ffb3c6;
+            --soft-blue: #89c2d9;
+            --deep-pink: #ff8fab;
+            --deep-blue: #5a7d9a;
+            --light-pink: #ffe5ec;
+            --light-blue: #e2f0ff;
+            --success-pastel: #c1f0c1;
+            --danger-pastel: #ffb3ba;
+            --warning-pastel: #ffdfba;
+            --info-pastel: #bae1ff;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--light-pink) 0%, var(--light-blue) 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
         .hero-section {
-            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
-            color: white;
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--soft-blue) 100%);
+            color: #5a5a5a;
             padding: 3rem 0;
             margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(255, 177, 193, 0.2);
         }
+        
         .card {
-            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
-            border: 1px solid rgba(0, 0, 0, 0.125);
+            box-shadow: 0 8px 25px rgba(255, 177, 193, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
         }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
+            color: #5a5a5a;
+            border-radius: 20px 20px 0 0 !important;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        
         .required:after {
             content: " *";
-            color: red;
+            color: var(--deep-pink);
+            font-weight: bold;
         }
+        
         .nav-link {
             font-weight: 500;
-            transition: color 0.3s ease;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.9) !important;
         }
+        
         .nav-link:hover {
-            color: #ffc107 !important;
+            color: white !important;
+            transform: translateY(-2px);
         }
+        
+        .navbar-dark.bg-dark {
+            background: linear-gradient(135deg, var(--deep-blue), var(--deep-pink)) !important;
+        }
+        
+        .footer-bg {
+            background: linear-gradient(135deg, var(--deep-blue), var(--deep-pink)) !important;
+        }
+        
+        .form-control, .form-select {
+            border: 2px solid var(--pastel-blue);
+            border-radius: 12px;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--soft-pink);
+            box-shadow: 0 0 0 0.25rem rgba(255, 177, 193, 0.25);
+            background: white;
+        }
+        
+        .form-text {
+            color: #777;
+            font-size: 0.875rem;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-pastel), #a8e6a8);
+            border: 2px solid var(--success-pastel);
+            color: #5a5a5a;
+            border-radius: 15px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, #a8e6a8, var(--success-pastel));
+            border-color: #a8e6a8;
+            color: #5a5a5a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(168, 230, 168, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #d1d1d1, #b8b8b8);
+            border: 2px solid #d1d1d1;
+            color: #5a5a5a;
+            border-radius: 15px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #b8b8b8, #d1d1d1);
+            border-color: #b8b8b8;
+            color: #5a5a5a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(209, 209, 209, 0.4);
+        }
+        
+        .alert-danger {
+            background: linear-gradient(135deg, var(--danger-pastel), #ffa8b1);
+            border: 2px solid var(--danger-pastel);
+            color: #5a5a5a;
+            border-radius: 15px;
+        }
+        
+        .alert-success {
+            background: linear-gradient(135deg, var(--success-pastel), #a8e6a8);
+            border: 2px solid var(--success-pastel);
+            color: #5a5a5a;
+            border-radius: 15px;
+        }
+        
+        .text-warning {
+            color: #ffcc00 !important;
+        }
+        
+        .display-5 {
+            color: #5a5a5a;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+        }
+        
+        .lead {
+            color: #666;
+        }
+        
+        .form-label {
+            color: #5a5a5a;
+            font-weight: 500;
+        }
+        
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0.5) sepia(1) saturate(5) hue-rotate(300deg);
+            cursor: pointer;
+        }
+        
+        .nav-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+        
+        .nav-brand:hover {
+            color: #ffcc00 !important;
+        }
+        
         .user-actions .btn {
             margin-left: 0.5rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+        }
+        
+        .card-body {
+            padding: 2rem;
+        }
+        
+        .hero-section h1 i {
+            color: var(--deep-blue);
+        }
+        
+        .card-header h4 i {
+            color: var(--deep-pink);
+        }
+        
+        .btn-success i {
+            color: var(--deep-blue);
+        }
+        
+        .btn-secondary i {
+            color: #666;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .card {
+            animation: fadeIn 0.6s ease-out;
         }
     </style>
 </head>
@@ -210,7 +398,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.php">
+            <a class="navbar-brand fw-bold nav-brand" href="index.php">
                 <i class="fas fa-search me-2"></i>UEP Lost & Found Hub
             </a>
             
@@ -235,7 +423,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <!-- Hero Section -->
     <div class="hero-section">
         <div class="container text-center">
-            <h1 class="display-5 fw-bold">Report Found Item</h1>
+            <h1 class="display-5 fw-bold"><i class="fas fa-hand-holding-heart"></i> Report Found Item</h1>
             <p class="lead">Help return found items to their owners by providing detailed information</p>
         </div>
     </div>
@@ -245,7 +433,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <div class="row justify-content-center">
             <div class="col-md-8">
                 <div class="card">
-                    <div class="card-header bg-success text-white">
+                    <div class="card-header">
                         <h4 class="mb-0"><i class="fas fa-hand-holding-heart"></i> Found Item Details</h4>
                     </div>
                     <div class="card-body">
@@ -346,12 +534,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white mt-5 py-4">
+    <footer class="footer-bg text-white mt-5 py-4">
         <div class="container text-center">
-            <p>&copy; 2024 UEP Lost and Found Hub. All rights reserved.</p>
+            <p>&copy; 2025 UEP Lost and Found Hub. All rights reserved.</p>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add smooth interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effect to form controls
+            const formControls = document.querySelectorAll('.form-control, .form-select');
+            formControls.forEach(control => {
+                control.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                    this.style.boxShadow = '0 4px 15px rgba(255, 177, 193, 0.2)';
+                });
+                
+                control.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+            
+            // Add animation to form submission
+            const form = document.querySelector('form');
+            form.addEventListener('submit', function(e) {
+                const submitBtn = this.querySelector('button[type="submit"]');
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Reporting...';
+                submitBtn.disabled = true;
+            });
+        });
+    </script>
 </body>
 </html>

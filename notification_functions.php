@@ -2,6 +2,10 @@
 function createNotification($user_id, $title, $message, $type = 'system', $action_url = null) {
     global $conn;
     
+    if (!$conn) {
+        return false;
+    }
+    
     // Check if notification table exists
     $table_check = $conn->query("SHOW TABLES LIKE 'notification'");
     if (!$table_check || $table_check->num_rows == 0) {
@@ -23,6 +27,10 @@ function createNotification($user_id, $title, $message, $type = 'system', $actio
 function getUserNotifications($user_id, $limit = 10) {
     global $conn;
     
+    if (!$conn) {
+        return false;
+    }
+    
     // Check if notification table exists
     $table_check = $conn->query("SHOW TABLES LIKE 'notification'");
     if (!$table_check || $table_check->num_rows == 0) {
@@ -43,6 +51,10 @@ function getUserNotifications($user_id, $limit = 10) {
 function markNotificationAsRead($notification_id) {
     global $conn;
     
+    if (!$conn) {
+        return false;
+    }
+    
     // Check if notification table exists
     $table_check = $conn->query("SHOW TABLES LIKE 'notification'");
     if (!$table_check || $table_check->num_rows == 0) {
@@ -61,6 +73,10 @@ function markNotificationAsRead($notification_id) {
 
 function markAllNotificationsAsRead($user_id) {
     global $conn;
+    
+    if (!$conn) {
+        return false;
+    }
     
     // Check if notification table exists
     $table_check = $conn->query("SHOW TABLES LIKE 'notification'");
@@ -81,6 +97,10 @@ function markAllNotificationsAsRead($user_id) {
 
 function getUnreadNotificationCount($user_id) {
     global $conn;
+    
+    if (!$conn) {
+        return 0;
+    }
     
     // Check if notification table exists
     $table_check = $conn->query("SHOW TABLES LIKE 'notification'");
@@ -106,6 +126,10 @@ function getUnreadNotificationCount($user_id) {
 // Function to get total notification count (both read and unread)
 function getTotalNotificationCount($user_id) {
     global $conn;
+    
+    if (!$conn) {
+        return 0;
+    }
     
     // Check if notification table exists
     $table_check = $conn->query("SHOW TABLES LIKE 'notification'");

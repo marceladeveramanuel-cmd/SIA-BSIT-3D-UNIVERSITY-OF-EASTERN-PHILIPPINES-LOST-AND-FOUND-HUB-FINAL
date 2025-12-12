@@ -60,21 +60,35 @@ if ($category_table_exists) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #667eea;
-            --secondary-color: #764ba2;
-            --success-color: #28a745;
-            --danger-color: #dc3545;
-            --warning-color: #ffc107;
-            --info-color: #17a2b8;
+            --pastel-pink: #ffd1dc;
+            --pastel-blue: #a7c7e7;
+            --soft-pink: #ffb3c6;
+            --soft-blue: #89c2d9;
+            --deep-pink: #ff8fab;
+            --deep-blue: #5a7d9a;
+            --light-pink: #ffe5ec;
+            --light-blue: #e2f0ff;
+            --success-pastel: #c1f0c1;
+            --danger-pastel: #ffb3ba;
+            --warning-pastel: #ffdfba;
+            --info-pastel: #bae1ff;
+            --secondary-pastel: #d1d1d1;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--light-pink) 0%, var(--light-blue) 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
         .hero-section {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--soft-blue) 100%);
+            color: #5a5a5a;
             padding: 4rem 0;
             margin-bottom: 3rem;
             position: relative;
             overflow: hidden;
+            box-shadow: 0 4px 30px rgba(255, 177, 193, 0.25);
         }
         
         .hero-section::before {
@@ -84,41 +98,44 @@ if ($category_table_exists) {
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.1"><polygon points="1000,100 1000,0 0,100"/></svg>');
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.3"><polygon points="1000,100 1000,0 0,100"/></svg>');
             background-size: cover;
         }
         
         .card {
-            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
-            border: none;
-            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(255, 177, 193, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
             transition: all 0.3s ease;
             margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
             border-left: 4px solid transparent;
         }
         
         .card:hover {
             transform: translateY(-8px);
-            box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+            box-shadow: 0 15px 35px rgba(255, 177, 193, 0.3);
+            background: white;
         }
         
         .category-card {
-            border-left-color: var(--primary-color);
+            border-left-color: var(--pastel-blue);
             transition: all 0.4s ease;
         }
         
         .category-card:hover {
-            border-left-color: var(--secondary-color);
-            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+            border-left-color: var(--soft-pink);
+            background: linear-gradient(135deg, #ffffff 0%, #fcf7ff 100%);
         }
         
         .popular-category-card {
-            border-left-color: var(--warning-color);
-            background: linear-gradient(135deg, #fff9f0 0%, #fff4e6 100%);
+            border-left-color: var(--warning-pastel);
+            background: linear-gradient(135deg, #ffffff 0%, #fff9f5 100%);
         }
         
         .popular-category-card:hover {
-            border-left-color: var(--danger-color);
+            border-left-color: var(--deep-pink);
             transform: scale(1.02);
         }
         
@@ -143,6 +160,8 @@ if ($category_table_exists) {
             padding: 0.4rem 0.8rem;
             border-radius: 20px;
             transition: all 0.3s ease;
+            color: #5a5a5a;
+            font-weight: 500;
         }
         
         .category-badge:hover {
@@ -150,14 +169,16 @@ if ($category_table_exists) {
         }
         
         .stats-card {
-            border-radius: 12px;
+            border-radius: 15px;
             transition: all 0.3s ease;
             border-left: 4px solid transparent;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid rgba(255, 255, 255, 0.5);
         }
         
         .stats-card:hover {
-            border-left-color: var(--primary-color);
-            background-color: #f8f9fa;
+            border-left-color: var(--soft-pink);
+            background: white;
         }
         
         .nav-link {
@@ -165,17 +186,28 @@ if ($category_table_exists) {
             transition: all 0.3s ease;
             border-radius: 6px;
             margin: 0 0.2rem;
+            color: rgba(255, 255, 255, 0.9) !important;
         }
         
         .nav-link:hover {
-            color: var(--warning-color) !important;
-            background-color: rgba(255, 255, 255, 0.1);
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .navbar-dark.bg-dark {
+            background: linear-gradient(135deg, var(--deep-blue), var(--deep-pink)) !important;
+        }
+        
+        .footer-bg {
+            background: linear-gradient(135deg, var(--deep-blue), var(--deep-pink)) !important;
         }
         
         .section-title {
             position: relative;
             padding-bottom: 1rem;
             margin-bottom: 2rem;
+            color: #5a5a5a;
         }
         
         .section-title::after {
@@ -185,7 +217,7 @@ if ($category_table_exists) {
             left: 0;
             width: 60px;
             height: 3px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
             border-radius: 2px;
         }
         
@@ -206,18 +238,116 @@ if ($category_table_exists) {
         
         .search-box {
             border-radius: 50px;
-            border: 2px solid #e9ecef;
+            border: 2px solid var(--pastel-blue);
             padding: 1rem 1.5rem;
             transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
         }
         
         .search-box:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            border-color: var(--soft-pink);
+            box-shadow: 0 0 0 0.2rem rgba(255, 177, 193, 0.25);
+            background: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning-pastel), #ffcc99);
+            border: 2px solid var(--warning-pastel);
+            color: #5a5a5a;
+            border-radius: 25px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-warning:hover {
+            background: linear-gradient(135deg, #ffcc99, var(--warning-pastel));
+            border-color: #ffcc99;
+            color: #5a5a5a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 204, 153, 0.4);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--pastel-blue), #c1dfff);
+            border: 2px solid var(--pastel-blue);
+            color: #5a5a5a;
+            border-radius: 15px;
+            padding: 0.5rem 1.25rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #c1dfff, var(--pastel-blue));
+            border-color: #c1dfff;
+            color: #5a5a5a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(193, 223, 255, 0.4);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--pastel-blue);
+            color: var(--deep-blue);
+            border-radius: 15px;
+            padding: 0.4rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--pastel-blue);
+            border-color: var(--pastel-blue);
+            color: #5a5a5a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-danger {
+            border: 2px solid var(--danger-pastel);
+            color: var(--deep-pink);
+            border-radius: 15px;
+            padding: 0.4rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-danger:hover {
+            background: var(--danger-pastel);
+            border-color: var(--danger-pastel);
+            color: #5a5a5a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-success {
+            border: 2px solid var(--success-pastel);
+            color: #5a8d5a;
+            border-radius: 15px;
+            padding: 0.4rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-success:hover {
+            background: var(--success-pastel);
+            border-color: var(--success-pastel);
+            color: #5a5a5a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-warning {
+            border: 2px solid var(--warning-pastel);
+            color: #cc8c33;
+            border-radius: 15px;
+            padding: 0.4rem 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-warning:hover {
+            background: var(--warning-pastel);
+            border-color: var(--warning-pastel);
+            color: #5a5a5a;
+            transform: translateY(-2px);
         }
         
         .admin-badge {
-            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            background: linear-gradient(135deg, var(--deep-pink), var(--deep-blue));
             color: white;
             font-size: 0.7rem;
             padding: 0.2rem 0.5rem;
@@ -227,13 +357,13 @@ if ($category_table_exists) {
         .empty-state {
             padding: 4rem 2rem;
             text-align: center;
-            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
-            border-radius: 15px;
-            border: 2px dashed #dee2e6;
+            background: linear-gradient(135deg, #ffffff 0%, #fcf7ff 100%);
+            border-radius: 20px;
+            border: 2px dashed var(--pastel-blue);
         }
         
         .gradient-text {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -245,8 +375,81 @@ if ($category_table_exists) {
         
         @keyframes pulse {
             0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
+            50% { transform: scale(1.02); }
             100% { transform: scale(1); }
+        }
+        
+        .text-warning {
+            color: #ffcc00 !important;
+        }
+        
+        .text-muted {
+            color: #777 !important;
+        }
+        
+        .bg-light {
+            background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-blue)) !important;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .bg-primary {
+            background: linear-gradient(135deg, var(--pastel-blue), #c1dfff) !important;
+            color: #5a5a5a !important;
+        }
+        
+        .bg-success {
+            background: linear-gradient(135deg, var(--success-pastel), #a8e6a8) !important;
+            color: #5a5a5a !important;
+        }
+        
+        .bg-warning {
+            background: linear-gradient(135deg, var(--warning-pastel), #ffcc99) !important;
+            color: #5a5a5a !important;
+        }
+        
+        .bg-danger {
+            background: linear-gradient(135deg, var(--danger-pastel), #ffa8b1) !important;
+            color: #5a5a5a !important;
+        }
+        
+        .bg-info {
+            background: linear-gradient(135deg, var(--info-pastel), #99d6ff) !important;
+            color: #5a5a5a !important;
+        }
+        
+        .bg-secondary {
+            background: linear-gradient(135deg, var(--secondary-pastel), #e0e0e0) !important;
+            color: #5a5a5a !important;
+        }
+        
+        .container {
+            max-width: 1400px;
+        }
+        
+        .nav-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+        
+        .nav-brand:hover {
+            color: #ffcc00 !important;
+        }
+        
+        .dropdown-menu {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 25px rgba(255, 177, 193, 0.15);
+        }
+        
+        .dropdown-item:hover {
+            background: var(--pastel-pink);
+            color: #5a5a5a;
+        }
+        
+        .dropdown-item.active {
+            background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-blue));
+            color: #5a5a5a;
         }
     </style>
 </head>
@@ -254,7 +457,7 @@ if ($category_table_exists) {
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.php">
+            <a class="navbar-brand fw-bold d-flex align-items-center nav-brand" href="index.php">
                 <i class="fas fa-search-location me-2 fa-beat" style="--fa-beat-scale: 1.1;"></i>
                 <span>UEP Lost & Found Hub</span>
             </a>
@@ -344,7 +547,7 @@ if ($category_table_exists) {
     <div class="hero-section">
         <div class="container text-center position-relative">
             <div class="floating-icon">
-                <i class="fas fa-tags fa-4x mb-4 opacity-75"></i>
+                <i class="fas fa-tags fa-4x mb-4 opacity-75" style="color: var(--deep-blue);"></i>
             </div>
             <h1 class="display-4 fw-bold mb-3">Item Categories</h1>
             <p class="lead fs-4 mb-4">Browse items by category to find what you're looking for</p>
@@ -429,7 +632,7 @@ if ($category_table_exists) {
                     ?>
                     <div class="card popular-category-card pulse-animation">
                         <div class="card-body text-center p-4">
-                            <div class="category-icon bg-<?php echo $color; ?> text-white">
+                            <div class="category-icon bg-<?php echo $color; ?>">
                                 <i class="fas fa-<?php echo getCategoryIcon($category['name']); ?>"></i>
                             </div>
                             <h5 class="card-title fw-bold mb-2"><?php echo htmlspecialchars($category['name']); ?></h5>
@@ -462,7 +665,7 @@ if ($category_table_exists) {
                         <div class="card category-card">
                             <div class="card-body p-4">
                                 <div class="d-flex align-items-start mb-3">
-                                    <div class="category-icon bg-primary text-white me-3">
+                                    <div class="category-icon bg-primary me-3">
                                         <i class="fas fa-<?php echo getCategoryIcon($category['name']); ?>"></i>
                                     </div>
                                     <div class="flex-grow-1">
@@ -532,7 +735,7 @@ if ($category_table_exists) {
     </div>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white mt-5 py-5">
+    <footer class="footer-bg text-white mt-5 py-5">
         <div class="container">
             <div class="row">
                 <div class="col-md-4 mb-4">
@@ -569,9 +772,9 @@ if ($category_table_exists) {
                     </div>
                 </div>
             </div>
-            <hr class="my-4 bg-secondary">
+            <hr class="my-4" style="background-color: rgba(255,255,255,0.2);">
             <div class="text-center">
-                <p class="text-muted mb-0">&copy; 2024 UEP Lost and Found Hub. All rights reserved.</p>
+                <p class="text-muted mb-0">&copy; 2025 UEP Lost and Found Hub. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -610,6 +813,18 @@ if ($category_table_exists) {
                     });
                 });
             }
+            
+            // Add hover effects to buttons
+            document.querySelectorAll('.btn').forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px)';
+                    this.style.transition = 'all 0.3s ease';
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
         });
     </script>
 </body>

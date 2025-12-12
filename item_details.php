@@ -356,7 +356,7 @@ if (isLoggedIn()) {
 <!-- Footer -->
 <footer class="bg-dark text-white mt-5 py-4">
     <div class="container text-center">
-        <p>&copy; 2024 UEP Lost and Found Hub. All rights reserved.</p>
+        <p>&copy; 2025 UEP Lost and Found Hub. All rights reserved.</p>
     </div>
 </footer>
 

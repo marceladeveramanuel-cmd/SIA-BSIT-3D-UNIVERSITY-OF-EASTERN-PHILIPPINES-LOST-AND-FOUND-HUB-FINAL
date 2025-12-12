@@ -87,19 +87,25 @@ while ($row = $status_result->fetch_assoc()) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #667eea;
-            --secondary-color: #764ba2;
-            --success-color: #28a745;
-            --danger-color: #dc3545;
-            --warning-color: #ffc107;
-            --info-color: #17a2b8;
-            --light-bg: #f8f9fa;
-            --card-shadow: 0 8px 25px rgba(0,0,0,0.1);
-            --hover-shadow: 0 12px 35px rgba(0,0,0,0.15);
+            --pastel-pink: #ffd1dc;
+            --pastel-blue: #a7c7e7;
+            --soft-pink: #ffb3c6;
+            --soft-blue: #89c2d9;
+            --deep-pink: #ff8fab;
+            --deep-blue: #5a7d9a;
+            --light-pink: #ffe5ec;
+            --light-blue: #e2f0ff;
+            --success-pastel: #c1f0c1;
+            --danger-pastel: #ffb3ba;
+            --warning-pastel: #ffdfba;
+            --info-pastel: #bae1ff;
+            --light-bg: #fff9fb;
+            --card-shadow: 0 8px 25px rgba(255, 177, 193, 0.15);
+            --hover-shadow: 0 12px 35px rgba(255, 177, 193, 0.25);
         }
         
         body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            background: linear-gradient(135deg, var(--light-pink) 0%, var(--light-blue) 100%);
             min-height: 100vh;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
@@ -110,14 +116,15 @@ while ($row = $status_result->fetch_assoc()) {
         }
         
         .stats-card {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            border-radius: 15px;
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
+            color: #5a5a5a;
+            border-radius: 20px;
             padding: 2rem;
             margin-bottom: 2rem;
             position: relative;
             overflow: hidden;
             box-shadow: var(--card-shadow);
+            border: 2px solid rgba(255, 255, 255, 0.5);
         }
         
         .stats-card::before {
@@ -127,29 +134,32 @@ while ($row = $status_result->fetch_assoc()) {
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.1"><polygon points="1000,100 1000,0 0,100"/></svg>');
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.3"><polygon points="1000,100 1000,0 0,100"/></svg>');
             background-size: cover;
         }
         
         .item-card {
             border: none;
-            border-radius: 15px;
+            border-radius: 20px;
             box-shadow: var(--card-shadow);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             overflow: hidden;
-            background: white;
+            background: rgba(255, 255, 255, 0.9);
             margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
         }
         
         .item-card:hover {
             transform: translateY(-8px);
             box-shadow: var(--hover-shadow);
+            background: white;
         }
         
         .item-card-img {
             height: 200px;
             object-fit: cover;
-            border-radius: 15px 15px 0 0;
+            border-radius: 20px 20px 0 0;
             transition: transform 0.3s ease;
         }
         
@@ -158,15 +168,15 @@ while ($row = $status_result->fetch_assoc()) {
         }
         
         .item-card-lost {
-            border-top: 4px solid var(--danger-color);
+            border-top: 4px solid var(--danger-pastel);
         }
         
         .item-card-found {
-            border-top: 4px solid var(--success-color);
+            border-top: 4px solid var(--success-pastel);
         }
         
         .item-card-claimed {
-            border-top: 4px solid var(--primary-color);
+            border-top: 4px solid var(--pastel-blue);
         }
         
         .status-badge {
@@ -175,25 +185,29 @@ while ($row = $status_result->fetch_assoc()) {
             border-radius: 20px;
             font-weight: 600;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            color: #5a5a5a;
         }
         
         .category-badge {
-            background: linear-gradient(135deg, #6c757d, #495057);
-            color: white;
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
+            color: #5a5a5a;
             font-size: 0.7rem;
             padding: 0.3rem 0.6rem;
-            border-radius: 12px;
+            border-radius: 15px;
+            font-weight: 500;
         }
         
         .stats-number {
             font-size: 2.5rem;
             font-weight: 700;
             line-height: 1;
+            color: #5a5a5a;
         }
         
         .stats-label {
             font-size: 0.9rem;
             opacity: 0.9;
+            color: #5a5a5a;
         }
         
         .nav-brand {
@@ -202,7 +216,7 @@ while ($row = $status_result->fetch_assoc()) {
         }
         
         .admin-badge {
-            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            background: linear-gradient(135deg, var(--deep-pink), var(--deep-blue));
             color: white;
             font-size: 0.7rem;
             padding: 0.2rem 0.5rem;
@@ -219,6 +233,7 @@ while ($row = $status_result->fetch_assoc()) {
             position: relative;
             padding-bottom: 1rem;
             margin-bottom: 2rem;
+            color: #5a5a5a;
         }
         
         .section-title::after {
@@ -228,7 +243,7 @@ while ($row = $status_result->fetch_assoc()) {
             left: 0;
             width: 60px;
             height: 3px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
             border-radius: 2px;
         }
         
@@ -248,10 +263,10 @@ while ($row = $status_result->fetch_assoc()) {
             width: 60px;
             height: 60px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            border: none;
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
+            color: #5a5a5a;
+            border: 2px solid white;
+            box-shadow: 0 6px 20px rgba(255, 177, 193, 0.4);
             transition: all 0.3s ease;
             display: flex;
             align-items: center;
@@ -261,8 +276,8 @@ while ($row = $status_result->fetch_assoc()) {
         
         .floating-btn:hover {
             transform: translateY(-3px) scale(1.1);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
-            color: white;
+            box-shadow: 0 8px 25px rgba(255, 177, 193, 0.6);
+            color: #5a5a5a;
         }
         
         .filter-badge {
@@ -277,25 +292,27 @@ while ($row = $status_result->fetch_assoc()) {
         }
         
         .filter-badge.active {
-            border-color: var(--primary-color);
+            border-color: var(--soft-pink);
             transform: scale(1.05);
         }
         
         .pagination .page-link {
-            border-radius: 10px;
+            border-radius: 15px;
             margin: 0 3px;
-            border: none;
-            color: var(--primary-color);
+            border: 1px solid var(--pastel-pink);
+            color: var(--deep-pink);
             font-weight: 500;
+            background: white;
         }
         
         .pagination .page-item.active .page-link {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
             border: none;
+            color: #5a5a5a;
         }
         
         .pagination .page-link:hover {
-            background-color: #e9ecef;
+            background-color: var(--pastel-pink);
         }
         
         @keyframes fadeInUp {
@@ -324,20 +341,49 @@ while ($row = $status_result->fetch_assoc()) {
         }
         
         .action-btn {
-            border-radius: 20px;
+            border-radius: 25px;
             font-weight: 500;
             transition: all 0.3s ease;
             padding: 0.5rem 1.2rem;
+            border: 2px solid transparent;
         }
         
         .action-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger-pastel), #ffa8b1);
+            border-color: var(--danger-pastel);
+            color: #5a5a5a;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-pastel), #a8e6a8);
+            border-color: var(--success-pastel);
+            color: #5a5a5a;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--pastel-blue), #c1dfff);
+            border-color: var(--pastel-blue);
+            color: #5a5a5a;
+        }
+        
+        .btn-outline-primary {
+            border-color: var(--pastel-blue);
+            color: var(--deep-blue);
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--pastel-blue);
+            color: #5a5a5a;
         }
         
         .item-meta {
             font-size: 0.85rem;
-            color: #6c757d;
+            color: #777;
         }
         
         .item-description {
@@ -345,12 +391,74 @@ while ($row = $status_result->fetch_assoc()) {
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
-            color: #5a6c7d;
+            color: #666;
             line-height: 1.5;
         }
         
         .meta-item {
             margin-bottom: 0.4rem;
+        }
+        
+        .navbar-dark.bg-dark {
+            background: linear-gradient(135deg, var(--deep-blue), var(--deep-pink)) !important;
+        }
+        
+        .footer-bg {
+            background: linear-gradient(135deg, var(--deep-blue), var(--deep-pink)) !important;
+        }
+        
+        .bg-white.bg-opacity-20 {
+            background: rgba(255, 255, 255, 0.4) !important;
+            backdrop-filter: blur(10px);
+        }
+        
+        .dropdown-menu {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: var(--card-shadow);
+        }
+        
+        .dropdown-item.active {
+            background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-blue));
+            color: #5a5a5a;
+        }
+        
+        .text-muted {
+            color: #888 !important;
+        }
+        
+        .bg-danger {
+            background: linear-gradient(135deg, var(--danger-pastel), #ffa8b1) !important;
+        }
+        
+        .bg-success {
+            background: linear-gradient(135deg, var(--success-pastel), #a8e6a8) !important;
+        }
+        
+        .bg-primary {
+            background: linear-gradient(135deg, var(--pastel-blue), #c1dfff) !important;
+        }
+        
+        .text-warning {
+            color: #ffcc00 !important;
+        }
+        
+        .dropdown-item {
+            color: #666;
+        }
+        
+        .dropdown-item:hover {
+            background: var(--pastel-pink);
+            color: #5a5a5a;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
         }
     </style>
 </head>
@@ -466,7 +574,7 @@ while ($row = $status_result->fetch_assoc()) {
             <!-- Action Buttons -->
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
-                    <h2 class="h4 mb-1 text-dark section-title">Your Reported Items</h2>
+                    <h2 class="h4 mb-1 section-title">Your Reported Items</h2>
                     <small class="text-muted">
                         <?php if ($total_items > 0): ?>
                             Showing <?php echo min($items_per_page, $items_result->num_rows); ?> of <?php echo $total_items; ?> items
@@ -521,10 +629,10 @@ while ($row = $status_result->fetch_assoc()) {
                         <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
                             <div class="card h-100 item-card <?php echo $status_class; ?>">
                                 <div class="position-relative overflow-hidden">
-                                    <img src="<?php echo $item['image'] ? 'uploads/' . htmlspecialchars($item['image']) : 'https://via.placeholder.com/300x200/e9ecef/6c757d?text=No+Image'; ?>" 
+                                    <img src="<?php echo $item['image'] ? 'uploads/' . htmlspecialchars($item['image']) : 'https://via.placeholder.com/300x200/f8f4ff/ffb3c6?text=No+Image'; ?>" 
                                          class="card-img-top item-card-img" 
                                          alt="<?php echo htmlspecialchars($item['title']); ?>"
-                                         onerror="this.src='https://via.placeholder.com/300x200/e9ecef/6c757d?text=Image+Error'">
+                                         onerror="this.src='https://via.placeholder.com/300x200/f8f4ff/ffb3c6?text=Image+Error'">
                                     <div class="position-absolute top-0 end-0 m-3">
                                         <span class="status-badge <?php echo $status_badge_class; ?>">
                                             <i class="fas <?php echo $status_icon; ?> me-1"></i>
@@ -647,11 +755,11 @@ while ($row = $status_result->fetch_assoc()) {
         </a>
     </div>
 
-    <footer class="bg-dark text-white py-4 mt-5">
+    <footer class="footer-bg text-white py-4 mt-5">
         <div class="container text-center">
             <p class="mb-0">
                 <i class="fas fa-search-location me-2"></i>
-                UEP Lost and Found Hub &copy; 2024. All rights reserved.
+                UEP Lost and Found Hub &copy; 2025. All rights reserved.
             </p>
         </div>
     </footer>

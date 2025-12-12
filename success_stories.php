@@ -41,23 +41,35 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #667eea;
-            --secondary-color: #764ba2;
-            --success-color: #28a745;
-            --danger-color: #dc3545;
-            --warning-color: #ffc107;
-            --info-color: #17a2b8;
-            --dark-color: #343a40;
-            --light-color: #f8f9fa;
+            --pastel-pink: #ffd1dc;
+            --pastel-blue: #a7c7e7;
+            --soft-pink: #ffb3c6;
+            --soft-blue: #89c2d9;
+            --deep-pink: #ff8fab;
+            --deep-blue: #5a7d9a;
+            --light-pink: #ffe5ec;
+            --light-blue: #e2f0ff;
+            --success-pastel: #c1f0c1;
+            --danger-pastel: #ffb3ba;
+            --warning-pastel: #ffdfba;
+            --info-pastel: #bae1ff;
+            --secondary-pastel: #d1d1d1;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--light-pink) 0%, var(--light-blue) 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
         .hero-section {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--soft-blue) 100%);
+            color: #5a5a5a;
             padding: 4rem 0;
             margin-bottom: 3rem;
             position: relative;
             overflow: hidden;
+            box-shadow: 0 4px 30px rgba(255, 177, 193, 0.25);
         }
         
         .hero-section::before {
@@ -67,26 +79,33 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.1"><polygon points="1000,100 1000,0 0,100"/></svg>');
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.3"><polygon points="1000,100 1000,0 0,100"/></svg>');
             background-size: cover;
         }
         
         .card {
-            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
-            border: none;
-            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(255, 177, 193, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
             transition: all 0.3s ease;
             margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
         }
         
         .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(255, 177, 193, 0.3);
+            background: white;
         }
         
         .success-story-card {
-            border-left: 4px solid var(--success-color);
-            background: linear-gradient(135deg, #f8fff9 0%, #e8f5e8 100%);
+            border-left: 4px solid var(--success-pastel);
+            background: linear-gradient(135deg, #ffffff 0%, #f8fff8 100%);
+        }
+        
+        .success-story-card:hover {
+            border-left-color: var(--deep-pink);
         }
         
         .nav-link {
@@ -94,22 +113,34 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
             transition: all 0.3s ease;
             border-radius: 6px;
             margin: 0 0.2rem;
+            color: rgba(255, 255, 255, 0.9) !important;
         }
         
         .nav-link:hover {
-            color: var(--warning-color) !important;
-            background-color: rgba(255, 255, 255, 0.1);
+            color: white !important;
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .navbar-dark.bg-dark {
+            background: linear-gradient(135deg, var(--deep-blue), var(--deep-pink)) !important;
+        }
+        
+        .footer-bg {
+            background: linear-gradient(135deg, var(--deep-blue), var(--deep-pink)) !important;
         }
         
         .stats-card {
-            border-radius: 12px;
+            border-radius: 15px;
             transition: all 0.3s ease;
-            border-left: 4px solid transparent;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.5);
         }
         
         .stats-card:hover {
-            border-left-color: var(--primary-color);
-            background-color: #f8f9fa;
+            background: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 177, 193, 0.2);
         }
         
         .category-badge {
@@ -121,7 +152,7 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
         }
         
         .admin-badge {
-            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            background: linear-gradient(135deg, var(--deep-pink), var(--deep-blue));
             color: white;
             font-size: 0.7rem;
             padding: 0.2rem 0.5rem;
@@ -132,6 +163,7 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
             position: relative;
             padding-bottom: 1rem;
             margin-bottom: 2rem;
+            color: #5a5a5a;
         }
         
         .section-title::after {
@@ -141,7 +173,7 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
             left: 0;
             width: 60px;
             height: 3px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
             border-radius: 2px;
         }
         
@@ -155,17 +187,20 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
         }
         
         .success-badge {
-            background: linear-gradient(135deg, var(--success-color), #20c997);
-            color: white;
+            background: linear-gradient(135deg, var(--success-pastel), #a8e6a8);
+            color: #5a5a5a;
             font-size: 0.8rem;
             padding: 0.3rem 0.8rem;
             border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            font-weight: 500;
         }
         
         .story-image {
             height: 200px;
             object-fit: cover;
-            border-radius: 12px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
         }
         
         .celebration-icon {
@@ -178,13 +213,180 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
             50% { transform: scale(1.2) rotate(5deg); }
             75% { transform: scale(1.1) rotate(-5deg); }
         }
+        
+        .text-warning {
+            color: #ffcc00 !important;
+        }
+        
+        .text-muted {
+            color: #777 !important;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
+            color: #5a5a5a;
+            border-radius: 20px 20px 0 0 !important;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .bg-primary {
+            background: linear-gradient(135deg, var(--pastel-blue), #c1dfff) !important;
+            color: #5a5a5a !important;
+        }
+        
+        .bg-success {
+            background: linear-gradient(135deg, var(--success-pastel), #a8e6a8) !important;
+            color: #5a5a5a !important;
+        }
+        
+        .bg-danger {
+            background: linear-gradient(135deg, var(--danger-pastel), #ffa8b1) !important;
+            color: #5a5a5a !important;
+        }
+        
+        .bg-warning {
+            background: linear-gradient(135deg, var(--warning-pastel), #ffcc99) !important;
+            color: #5a5a5a !important;
+        }
+        
+        .bg-info {
+            background: linear-gradient(135deg, var(--info-pastel), #99d6ff) !important;
+            color: #5a5a5a !important;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-pastel), #a8e6a8);
+            border: 2px solid var(--success-pastel);
+            color: #5a5a5a;
+            border-radius: 15px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, #a8e6a8, var(--success-pastel));
+            border-color: #a8e6a8;
+            color: #5a5a5a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(168, 230, 168, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger-pastel), #ffa8b1);
+            border: 2px solid var(--danger-pastel);
+            color: #5a5a5a;
+            border-radius: 15px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #ffa8b1, var(--danger-pastel));
+            border-color: #ffa8b1;
+            color: #5a5a5a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 168, 177, 0.4);
+        }
+        
+        .border-start {
+            border-left-width: 4px !important;
+        }
+        
+        .border-success {
+            border-left-color: var(--success-pastel) !important;
+        }
+        
+        .border-warning {
+            border-left-color: var(--warning-pastel) !important;
+        }
+        
+        .border-danger {
+            border-left-color: var(--danger-pastel) !important;
+        }
+        
+        .border-info {
+            border-left-color: var(--info-pastel) !important;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(135deg, var(--success-pastel), #a8e6a8);
+        }
+        
+        .progress {
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .rounded-circle {
+            background: linear-gradient(135deg, var(--pastel-blue), var(--pastel-pink));
+        }
+        
+        .nav-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+        
+        .nav-brand:hover {
+            color: #ffcc00 !important;
+        }
+        
+        .dropdown-menu {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 25px rgba(255, 177, 193, 0.15);
+        }
+        
+        .dropdown-item:hover {
+            background: var(--pastel-pink);
+            color: #5a5a5a;
+        }
+        
+        .container {
+            max-width: 1400px;
+        }
+        
+        .text-success {
+            color: #5a8d5a !important;
+        }
+        
+        .text-primary {
+            color: var(--deep-blue) !important;
+        }
+        
+        .text-danger {
+            color: var(--deep-pink) !important;
+        }
+        
+        .text-warning {
+            color: #cc8c33 !important;
+        }
+        
+        .text-info {
+            color: #5a8d9a !important;
+        }
+        
+        .display-4 {
+            color: #5a5a5a;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+        }
+        
+        .lead {
+            color: #666;
+        }
+        
+        .fa-trophy {
+            color: var(--deep-blue);
+        }
     </style>
 </head>
 <body>
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
         <div class="container">
-            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.php">
+            <a class="navbar-brand fw-bold d-flex align-items-center nav-brand" href="index.php">
                 <i class="fas fa-search-location me-2 fa-beat" style="--fa-beat-scale: 1.1;"></i>
                 <span>UEP Lost & Found Hub</span>
             </a>
@@ -336,10 +538,12 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
                                         <?php if ($story['image']): ?>
                                             <img src="uploads/<?php echo htmlspecialchars($story['image']); ?>" 
                                                  class="story-image w-100 mb-3" 
-                                                 alt="<?php echo htmlspecialchars($story['title']); ?>">
+                                                 alt="<?php echo htmlspecialchars($story['title']); ?>"
+                                                 onerror="this.src='https://via.placeholder.com/400x200/f8f4ff/ffb3c6?text=Item+Reunited'">
                                         <?php else: ?>
-                                            <div class="story-image w-100 mb-3 bg-light d-flex align-items-center justify-content-center rounded">
-                                                <i class="fas fa-gift fa-3x text-success opacity-50"></i>
+                                            <div class="story-image w-100 mb-3 bg-light d-flex align-items-center justify-content-center rounded" 
+                                                 style="background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-blue));">
+                                                <i class="fas fa-gift fa-3x" style="color: var(--deep-blue);"></i>
                                             </div>
                                         <?php endif; ?>
                                         
@@ -390,7 +594,7 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
             <div class="col-lg-4">
                 <!-- Quick Statistics -->
                 <div class="card mb-4">
-                    <div class="card-header bg-success text-white">
+                    <div class="card-header bg-success">
                         <h5 class="mb-0"><i class="fas fa-chart-pie me-2"></i>Recovery Statistics</h5>
                     </div>
                     <div class="card-body">
@@ -417,8 +621,8 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
                                 <span><i class="fas fa-trophy text-success me-2"></i>Successful Reunions</span>
                                 <span class="fw-bold text-success"><?php echo $claimed_count; ?></span>
                             </div>
-                            <div class="progress mt-2" style="height: 6px;">
-                                <div class="progress-bar bg-success" style="width: <?php echo $recovery_rate; ?>%"></div>
+                            <div class="progress mt-2">
+                                <div class="progress-bar" style="width: <?php echo $recovery_rate; ?>%"></div>
                             </div>
                         </div>
                         
@@ -447,12 +651,12 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
                 
                 <!-- How It Works -->
                 <div class="card mb-4">
-                    <div class="card-header bg-primary text-white">
+                    <div class="card-header bg-primary">
                         <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>How It Works</h5>
                     </div>
                     <div class="card-body">
                         <div class="d-flex align-items-start mb-3">
-                            <div class="bg-primary text-white rounded-circle p-2 me-3">
+                            <div class="rounded-circle p-2 me-3">
                                 <i class="fas fa-1 fa-xs"></i>
                             </div>
                             <div>
@@ -462,7 +666,7 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
                         </div>
                         
                         <div class="d-flex align-items-start mb-3">
-                            <div class="bg-primary text-white rounded-circle p-2 me-3">
+                            <div class="rounded-circle p-2 me-3">
                                 <i class="fas fa-2 fa-xs"></i>
                             </div>
                             <div>
@@ -472,7 +676,7 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
                         </div>
                         
                         <div class="d-flex align-items-start mb-3">
-                            <div class="bg-primary text-white rounded-circle p-2 me-3">
+                            <div class="rounded-circle p-2 me-3">
                                 <i class="fas fa-3 fa-xs"></i>
                             </div>
                             <div>
@@ -482,7 +686,7 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
                         </div>
                         
                         <div class="d-flex align-items-start">
-                            <div class="bg-success text-white rounded-circle p-2 me-3">
+                            <div class="rounded-circle p-2 me-3" style="background: linear-gradient(135deg, var(--success-pastel), #a8e6a8);">
                                 <i class="fas fa-4 fa-xs"></i>
                             </div>
                             <div>
@@ -495,7 +699,7 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
                 
                 <!-- Recent Success -->
                 <div class="card">
-                    <div class="card-header bg-success text-white">
+                    <div class="card-header bg-success">
                         <h5 class="mb-0"><i class="fas fa-award me-2"></i>Latest Reunions</h5>
                     </div>
                     <div class="card-body">
@@ -536,7 +740,7 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
     </div>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white mt-5 py-5">
+    <footer class="footer-bg text-white mt-5 py-5">
         <div class="container">
             <div class="row">
                 <div class="col-md-4 mb-4">
@@ -573,9 +777,9 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
                     </div>
                 </div>
             </div>
-            <hr class="my-4 bg-secondary">
+            <hr class="my-4" style="background-color: rgba(255,255,255,0.2);">
             <div class="text-center">
-                <p class="text-muted mb-0">&copy; 2024 UEP Lost and Found Hub. All rights reserved.</p>
+                <p class="text-muted mb-0">&copy; 2025 UEP Lost and Found Hub. All rights reserved.</p>
             </div>
         </div>
     </footer>
@@ -605,7 +809,7 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
                 });
                 
                 card.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(-5px) scale(1)';
+                    this.style.transform = 'translateY(0) scale(1)';
                 });
             });
             
@@ -624,7 +828,7 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
             // Animate statistics numbers
             const statNumbers = document.querySelectorAll('.fw-bold');
             statNumbers.forEach(stat => {
-                if (!isNaN(stat.textContent)) {
+                if (!isNaN(stat.textContent) && stat.textContent !== '100%') {
                     const target = parseInt(stat.textContent);
                     let current = 0;
                     const increment = target / 50;
@@ -638,6 +842,19 @@ $total_claimed_all = $result_total ? $result_total->fetch_assoc()['count'] : 0;
                         }
                     }, 30);
                 }
+            });
+            
+            // Add hover effects to stats cards
+            const statsCards = document.querySelectorAll('.stats-card');
+            statsCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                    this.style.transition = 'all 0.3s ease';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
             });
         });
     </script>

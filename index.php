@@ -31,18 +31,33 @@ if (isset($_SESSION['user_id'])) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #006ec4;
-            --secondary-color: #2cb5d3;
-            --success-color: #28a745;
-            --danger-color: #e6bdef, #ff8caf;
-            --warning-color: #ffc107;
-            --info-color: #17a2b8;
-            --dark-color: #343a40;
-            --light-color: #f8f9fa;
+            --pastel-pink: #ffd6e7;
+            --pastel-blue: #d6eaff;
+            --pastel-lavender: #e6d6ff;
+            --pastel-mint: #d6ffe7;
+            --pastel-peach: #ffe8d6;
+            --soft-pink: #ffcce6;
+            --soft-blue: #b3d9ff;
+            --light-pink: #fff0f5;
+            --light-blue: #f0f8ff;
+            --dark-text: #5a5a5a;
+            --accent-pink: #ff6b9d;
+            --accent-blue: #4a90e2;
+            --accent-purple: #9d6bff;
+            --success-green: #51cf66;
+            --warning-yellow: #ffc107;
+            --danger-red: #ff6b6b;
+            --info-teal: #17a2b8;
+            --dark-bg: #2c3e50;
+        }
+        
+        body {
+            background: var(--light-pink);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
         .hero-section {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-blue) 100%);
             color: white;
             padding: 5rem 0;
             margin-bottom: 3rem;
@@ -62,20 +77,19 @@ if (isset($_SESSION['user_id'])) {
         }
         
         .uep-logo-background {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    opacity: 500; /* Increased visibility */
-    z-index: 0;
-    pointer-events: none;
-    max-width: 500px;
-    width: 60%;
-    height: auto;
-    /* Remove or modify the filter to make logo visible */
-    filter: brightness(1) invert(0); /* Normal colors */
-    animation: gentlePulse 8s ease-in-out infinite;
-}
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.08;
+            z-index: 0;
+            pointer-events: none;
+            max-width: 500px;
+            width: 60%;
+            height: auto;
+            filter: brightness(1) invert(0);
+            animation: gentlePulse 8s ease-in-out infinite;
+        }
         
         .hero-content {
             position: relative;
@@ -88,6 +102,7 @@ if (isset($_SESSION['user_id'])) {
             border-radius: 12px;
             transition: all 0.3s ease;
             margin-bottom: 1.5rem;
+            background: white;
         }
         
         .card:hover {
@@ -105,11 +120,12 @@ if (isset($_SESSION['user_id'])) {
             border-radius: 12px;
             transition: all 0.3s ease;
             border-left: 4px solid transparent;
+            background: white;
         }
         
         .stats-card:hover {
-            border-left-color: var(--primary-color);
-            background-color: #f8f9fa;
+            border-left-color: var(--accent-pink);
+            background-color: var(--light-pink);
         }
         
         .nav-link {
@@ -120,33 +136,67 @@ if (isset($_SESSION['user_id'])) {
         }
         
         .nav-link:hover {
-            color: var(--warning-color) !important;
+            color: var(--accent-pink) !important;
             background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .navbar {
+            background: var(--dark-bg) !important;
+        }
+        
+        .navbar-dark .navbar-brand {
+            color: white !important;
+            font-weight: 700;
+        }
+        
+        .navbar-dark .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
+        
+        .navbar-dark .nav-link:hover {
+            color: var(--accent-pink) !important;
         }
         
         .quick-action-card {
             border-top: 4px solid;
             transition: all 0.3s ease;
+            background: white;
         }
         
-        /* Target only the Report Lost button */
-.quick-action-card.lost .btn {
-    background: linear-gradient( 135deg, #e74c3c, #c0392b);
-    border: none;
-    color: white;
-}
-
-.quick-action-card.lost .btn:hover {
-    background: linear-gradient(135deg, #d8175bff, #e55c90ff);
-    color: white;
-}
+        .quick-action-card.lost {
+            border-top-color: var(--danger-red);
+        }
         
         .quick-action-card.found {
-            border-top-color: var(--success-color);
+            border-top-color: var(--success-green);
         }
         
         .quick-action-card.stats {
-            border-top-color: var(--info-color);
+            border-top-color: var(--accent-blue);
+        }
+        
+        /* Target only the Report Lost button */
+        .quick-action-card.lost .btn {
+            background: linear-gradient(135deg, var(--danger-red) 0%, #e74c3c 100%);
+            border: none;
+            color: white;
+        }
+
+        .quick-action-card.lost .btn:hover {
+            background: linear-gradient(135deg, #d8175bff 0%, #e55c90ff 100%);
+            color: white;
+        }
+        
+        .quick-action-card.found .btn {
+            background: linear-gradient(135deg, var(--success-green) 0%, #27ae60 100%);
+            border: none;
+            color: white;
+        }
+        
+        .quick-action-card.stats .btn {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #2980b9 100%);
+            border: none;
+            color: white;
         }
         
         .category-badge {
@@ -158,12 +208,12 @@ if (isset($_SESSION['user_id'])) {
         }
         
         .success-story-card {
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-            border-left: 4px solid var(--success-color);
+            background: linear-gradient(135deg, var(--pastel-mint) 0%, #e9f9ee 100%);
+            border-left: 4px solid var(--success-green);
         }
         
         .admin-badge {
-            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-purple) 100%);
             color: white;
             font-size: 0.7rem;
             padding: 0.2rem 0.5rem;
@@ -180,6 +230,7 @@ if (isset($_SESSION['user_id'])) {
             border: none;
             padding: 1rem 1.5rem;
             box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
         }
         
         .search-btn {
@@ -187,7 +238,7 @@ if (isset($_SESSION['user_id'])) {
             padding: 1rem 2rem;
             margin-left: -50px;
             box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-blue) 100%);
             border: 2px solid rgba(255, 255, 255, 0.3);
             color: white;
             font-weight: 600;
@@ -197,7 +248,7 @@ if (isset($_SESSION['user_id'])) {
         }
         
         .search-btn:hover {
-            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-pink) 100%);
             color: white;
             transform: translateY(-2px);
             box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.2);
@@ -212,6 +263,7 @@ if (isset($_SESSION['user_id'])) {
             position: relative;
             padding-bottom: 1rem;
             margin-bottom: 2rem;
+            color: var(--dark-text);
         }
         
         .section-title::after {
@@ -221,7 +273,7 @@ if (isset($_SESSION['user_id'])) {
             left: 0;
             width: 60px;
             height: 3px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-blue));
             border-radius: 2px;
         }
         
@@ -246,7 +298,7 @@ if (isset($_SESSION['user_id'])) {
         }
         
         .gradient-bg {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-blue) 100%);
         }
         
         .pulse-animation {
@@ -260,15 +312,15 @@ if (isset($_SESSION['user_id'])) {
         }
         
         .item-card-lost {
-            border-left: 4px solid var(--danger-color);
+            border-left: 4px solid var(--danger-red);
         }
         
         .item-card-found {
-            border-left: 4px solid var(--success-color);
+            border-left: 4px solid var(--success-green);
         }
         
         .item-card-claimed {
-            border-left: 4px solid var(--primary-color);
+            border-left: 4px solid var(--accent-blue);
         }
         
         .notification-dropdown-item {
@@ -283,28 +335,170 @@ if (isset($_SESSION['user_id'])) {
             transform: translateY(-50%);
         }
         
+        .card-header.bg-danger {
+            background: linear-gradient(135deg, var(--danger-red) 0%, #e74c3c 100%) !important;
+        }
+        
+        .card-header.bg-success {
+            background: linear-gradient(135deg, var(--success-green) 0%, #27ae60 100%) !important;
+        }
+        
+        .card-header.bg-primary {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #2980b9 100%) !important;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, var(--danger-red) 0%, #e74c3c 100%);
+            border: none;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-green) 0%, #27ae60 100%);
+            border: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #2980b9 100%);
+            border: none;
+        }
+        
+        .btn-outline-danger {
+            color: var(--danger-red);
+            border-color: var(--danger-red);
+        }
+        
+        .btn-outline-success {
+            color: var(--success-green);
+            border-color: var(--success-green);
+        }
+        
+        .btn-outline-primary {
+            color: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+        
+        .progress-bar.bg-danger {
+            background-color: var(--danger-red) !important;
+        }
+        
+        .progress-bar.bg-success {
+            background-color: var(--success-green) !important;
+        }
+        
+        .progress-bar.bg-primary {
+            background-color: var(--accent-blue) !important;
+        }
+        
+        .progress-bar.bg-info {
+            background-color: var(--info-teal) !important;
+        }
+        
+        .progress-bar.bg-warning {
+            background-color: var(--warning-yellow) !important;
+        }
+        
+        .text-danger {
+            color: var(--danger-red) !important;
+        }
+        
+        .text-success {
+            color: var(--success-green) !important;
+        }
+        
+        .text-primary {
+            color: var(--accent-blue) !important;
+        }
+        
+        .text-info {
+            color: var(--info-teal) !important;
+        }
+        
+        .text-warning {
+            color: var(--warning-yellow) !important;
+        }
+        
+        .border-danger {
+            border-color: var(--danger-red) !important;
+        }
+        
+        .border-success {
+            border-color: var(--success-green) !important;
+        }
+        
+        .border-primary {
+            border-color: var(--accent-blue) !important;
+        }
+        
+        .border-info {
+            border-color: var(--info-teal) !important;
+        }
+        
+        .border-warning {
+            border-color: var(--warning-yellow) !important;
+        }
+        
+        .bg-danger {
+            background-color: var(--danger-red) !important;
+        }
+        
+        .bg-success {
+            background-color: var(--success-green) !important;
+        }
+        
+        .bg-primary {
+            background-color: var(--accent-blue) !important;
+        }
+        
+        .bg-info {
+            background-color: var(--info-teal) !important;
+        }
+        
+        .bg-warning {
+            background-color: var(--warning-yellow) !important;
+        }
+        
+        .badge.bg-danger {
+            background-color: var(--danger-red) !important;
+        }
+        
+        .badge.bg-success {
+            background-color: var(--success-green) !important;
+        }
+        
+        .badge.bg-primary {
+            background-color: var(--accent-blue) !important;
+        }
+        
+        .badge.bg-info {
+            background-color: var(--info-teal) !important;
+        }
+        
+        .badge.bg-warning {
+            background-color: var(--warning-yellow) !important;
+        }
+        
         @media (max-width: 768px) {
-    .uep-logo-background {
-        max-width: 300px;
-        width: 70%;
-        top: 50%; /* Changed from 15% to 50% */
-        transform: translate(-50%, -50%); /* Ensure transform is maintained */
-    }
-}
+            .uep-logo-background {
+                max-width: 300px;
+                width: 70%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+            }
+        }
 
-@media (max-width: 576px) {
-    .uep-logo-background {
-        max-width: 200px;
-        width: 80%;
-        top: 50%; /* Changed from 12% to 50% */
-        transform: translate(-50%, -50%); /* Ensure transform is maintained */
-    }
-}
+        @media (max-width: 576px) {
+            .uep-logo-background {
+                max-width: 200px;
+                width: 80%;
+                top: 50%;
+                transform: translate(-50%, -50%);
+            }
+        }
     </style>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
             <a class="navbar-brand fw-bold d-flex align-items-center" href="index.php">
                 <i class="fas fa-search-location me-2 fa-beat" style="--fa-beat-scale: 1.1;"></i>
@@ -785,54 +979,6 @@ if (isset($_SESSION['user_id'])) {
                     </div>
                 </div>
                 
-                <!-- Categories -->
-                <div class="card mb-4">
-                    <div class="card-header bg-primary text-white">
-                        <h5 class="mb-0"><i class="fas fa-tags me-2"></i>Popular Categories</h5>
-                    </div>
-                    <div class="card-body">
-                        <?php
-                        if ($category_table_exists) {
-                            $sql = "SELECT COALESCE(c.name, 'Uncategorized') as category_name, COUNT(i.id) as item_count 
-                                    FROM Item i 
-                                    LEFT JOIN Category c ON i.category_id = c.id 
-                                    GROUP BY COALESCE(c.name, 'Uncategorized')
-                                    ORDER BY item_count DESC 
-                                    LIMIT 8";
-                        } else {
-                            // Fallback query if Category table doesn't exist
-                            $sql = "SELECT 'Uncategorized' as category_name, COUNT(*) as item_count 
-                                    FROM Item 
-                                    GROUP BY category_name 
-                                    ORDER BY item_count DESC 
-                                    LIMIT 8";
-                        }
-                        
-                        $result = $conn->query($sql);
-                        
-                        if ($result && $result->num_rows > 0) {
-                            while($row = $result->fetch_assoc()) {
-                                echo '<a href="category.php?cat=' . urlencode($row['category_name']) . '" 
-                                      class="d-flex justify-content-between align-items-center mb-2 p-2 text-decoration-none category-badge"
-                                      style="background: #f8f9fa; border-radius: 8px; transition: all 0.3s ease;">
-                                    <span class="text-dark">
-                                        <i class="fas fa-folder me-2 text-primary"></i>' . htmlspecialchars($row['category_name']) . '
-                                    </span>
-                                    <span class="badge bg-primary rounded-pill">' . $row['item_count'] . '</span>
-                                </a>';
-                            }
-                        } else {
-                            echo '<p class="text-muted text-center py-3"><i class="fas fa-inbox me-2"></i>No categories found</p>';
-                        }
-                        ?>
-                        <div class="text-center mt-3">
-                            <a href="categories.php" class="btn btn-outline-primary btn-sm">
-                                <i class="fas fa-eye me-1"></i>View All Categories
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                
                 <!-- Success Stories -->
                 <div class="card">
                     <div class="card-header bg-success text-white">
@@ -925,7 +1071,7 @@ if (isset($_SESSION['user_id'])) {
             </div>
             <hr class="my-4 bg-secondary">
             <div class="text-center">
-                <p class="text-muted mb-0">&copy; 2024 UEP Lost and Found Hub. All rights reserved.</p>
+                <p class="text-muted mb-0">&copy; 2025 UEP Lost and Found Hub. All rights reserved.</p>
             </div>
         </div>
     </footer>

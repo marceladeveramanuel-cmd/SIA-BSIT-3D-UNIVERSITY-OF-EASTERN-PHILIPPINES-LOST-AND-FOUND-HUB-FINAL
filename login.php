@@ -103,22 +103,32 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --secondary-gradient: linear-gradient(135deg, #4a90e2 0%, #6a5acd 100%);
-            --accent-color: #ff6b6b;
-            --light-bg: #f8f9fa;
+            --pastel-pink: #ffd6e7;
+            --pastel-blue: #d6eaff;
+            --pastel-lavender: #e6d6ff;
+            --pastel-mint: #d6ffe7;
+            --pastel-peach: #ffe8d6;
+            --soft-pink: #ffcce6;
+            --soft-blue: #b3d9ff;
+            --light-pink: #fff0f5;
+            --light-blue: #f0f8ff;
+            --dark-text: #5a5a5a;
+            --accent-pink: #ff6b9d;
+            --accent-blue: #4a90e2;
+            --accent-purple: #9d6bff;
+            --card-bg: rgba(255, 255, 255, 0.98);
         }
         
         body {
-            background: var(--light-bg);
+            background: linear-gradient(135deg, var(--light-pink) 0%, var(--light-blue) 100%);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
         }
         
         .hero-section {
-            background: var(--primary-gradient);
+            background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-blue) 100%);
             color: white;
-            padding: 3rem 0;
-            margin-bottom: 2rem;
+            padding: 4rem 0 3rem;
             position: relative;
             overflow: hidden;
         }
@@ -130,8 +140,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.1)"><polygon points="1000,100 1000,0 0,100"/></svg>');
-            background-size: cover;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="rgba(255,255,255,0.15)"><path d="M50,20 C65,20 77,32 77,47 C77,62 65,74 50,74 C35,74 23,62 23,47 C23,32 35,20 50,20 Z"/></svg>');
+            background-size: 180px;
+            opacity: 0.3;
         }
         
         .login-container {
@@ -140,18 +151,29 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
         
         .card {
-            box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
-            border-radius: 20px;
-            border: none;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 
+                0 20px 40px rgba(255, 107, 157, 0.15),
+                0 8px 20px rgba(74, 144, 226, 0.1);
+            border-radius: 25px;
             overflow: hidden;
-            background: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 25px 50px rgba(255, 107, 157, 0.2),
+                0 12px 25px rgba(74, 144, 226, 0.15);
         }
         
         .card-header {
-            background: var(--secondary-gradient) !important;
-            padding: 2rem 2rem 1.5rem 2rem;
+            background: linear-gradient(135deg, #ff9ec0 0%, #7ab8ff 100%) !important;
             border-bottom: none;
+            padding: 2.5rem 2rem 2rem;
             position: relative;
+            color: white !important;
         }
         
         .card-header::after {
@@ -160,9 +182,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             bottom: 0;
             left: 50%;
             transform: translateX(-50%);
-            width: 80px;
+            width: 120px;
             height: 4px;
-            background: var(--accent-color);
+            background: linear-gradient(90deg, white 0%, #e6e6ff 100%);
             border-radius: 2px;
         }
         
@@ -173,14 +195,31 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
         
         .nav-link:hover {
-            color: #ffc107 !important;
+            color: var(--accent-pink) !important;
+            transform: translateY(-2px);
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.98) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(255, 107, 157, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .navbar-dark .navbar-brand {
+            color: var(--accent-blue) !important;
+            font-weight: 700;
+        }
+        
+        .navbar-dark .nav-link {
+            color: var(--dark-text) !important;
         }
         
         .system-alert {
             border-radius: 15px;
-            border-left: 5px solid #28a745;
-            background: linear-gradient(135deg, #f8fff9 0%, #e8f5e8 100%);
-            box-shadow: 0 0.5rem 1rem rgba(40, 167, 69, 0.15);
+            border-left: 5px solid #2ecc71;
+            background: linear-gradient(135deg, var(--pastel-mint) 0%, #c1ffd7 100%);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.15);
         }
         
         .password-input-group {
@@ -194,91 +233,145 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             transform: translateY(-50%);
             background: none;
             border: none;
-            color: #6c757d;
+            color: var(--accent-pink);
             cursor: pointer;
             z-index: 3;
             transition: all 0.3s ease;
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
+            background: rgba(255, 107, 157, 0.1);
         }
         
         .password-toggle:hover {
-            color: #495057;
-            background-color: rgba(0, 0, 0, 0.05);
+            color: white;
+            background-color: var(--accent-pink);
+            transform: translateY(-50%) scale(1.1);
         }
         
         .form-control {
-            border-radius: 12px;
-            padding: 15px 20px;
-            border: 2px solid #e9ecef;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid var(--pastel-pink);
+            border-radius: 15px;
+            padding: 16px 20px;
             font-size: 1rem;
             transition: all 0.3s ease;
-            background: #fff;
+            color: var(--dark-text);
         }
         
         .form-control:focus {
-            border-color: #4a90e2;
-            box-shadow: 0 0 0 0.25rem rgba(74, 144, 226, 0.15);
+            background: white;
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 0 0.3rem rgba(157, 107, 255, 0.15);
         }
         
         .form-label {
             font-weight: 600;
-            color: #495057;
+            color: var(--dark-text);
             margin-bottom: 0.75rem;
             font-size: 0.95rem;
         }
         
         .btn-primary {
-            background: var(--secondary-gradient);
+            background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-purple) 100%);
             border: none;
-            border-radius: 12px;
-            padding: 15px 30px;
+            border-radius: 15px;
+            padding: 16px 32px;
             font-weight: 600;
             font-size: 1.1rem;
             transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.3);
+            letter-spacing: 0.5px;
         }
         
         .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(255, 107, 157, 0.4);
+            background: linear-gradient(135deg, #ff5a8f 0%, #8a5aff 100%);
+        }
+        
+        .btn-outline-primary {
+            color: var(--accent-blue);
+            border: 2px solid var(--accent-blue);
+            border-radius: 15px;
+            padding: 14px 28px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .btn-outline-primary:hover {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #3a7bc8 100%);
+            color: white;
             transform: translateY(-2px);
-            box-shadow: 0 0.5rem 1.5rem rgba(74, 144, 226, 0.4);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
         }
         
         .alert {
             border-radius: 15px;
             border: none;
-            padding: 1.25rem 1.5rem;
-            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+            padding: 1.5rem 1.75rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
         }
         
         .alert-danger {
-            background: linear-gradient(135deg, #ffeaea 0%, #ffdada 100%);
-            border-left: 5px solid #dc3545;
-            color: #721c24;
+            background: linear-gradient(135deg, #ffcccc 0%, #ffb3b3 100%);
+            border-left: 5px solid #e74c3c;
+            color: #c0392b;
+        }
+        
+        .alert-light {
+            background: linear-gradient(135deg, var(--pastel-lavender) 0%, #e6e6ff 100%);
+            border: 1px solid rgba(157, 107, 255, 0.2);
+            color: var(--dark-text);
         }
         
         .feature-icon {
-            width: 80px;
-            height: 80px;
-            border-radius: 20px;
-            background: var(--secondary-gradient);
+            width: 100px;
+            height: 100px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #4a90e2 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 20px;
-            box-shadow: 0 0.5rem 1.5rem rgba(74, 144, 226, 0.3);
+            margin: 0 auto 25px;
+            box-shadow: 0 12px 30px rgba(255, 107, 157, 0.3);
+            transition: all 0.4s ease;
         }
         
         .feature-card {
-            border-radius: 20px;
-            border: none;
-            box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08);
-            height: 100%;
             background: white;
-            /* No transitions or animations */
+            border-radius: 25px;
+            border: none;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            padding: 2.5rem 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-pink) 0%, var(--accent-blue) 100%);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+        }
+        
+        .feature-card:hover .feature-icon {
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 18px 40px rgba(255, 107, 157, 0.35);
         }
         
         .floating-shapes {
@@ -293,24 +386,80 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         
         .floating-shape {
             position: absolute;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.2);
             border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
         }
         
-        .shape-1 { width: 80px; height: 80px; top: 10%; left: 10%; }
-        .shape-2 { width: 60px; height: 60px; top: 60%; left: 80%; }
-        .shape-3 { width: 100px; height: 100px; top: 30%; left: 70%; }
-        .shape-4 { width: 50px; height: 50px; top: 80%; left: 20%; }
+        .shape-1 { width: 140px; height: 140px; top: 15%; left: 10%; animation-delay: 0s; background: rgba(255, 214, 231, 0.3); }
+        .shape-2 { width: 90px; height: 90px; top: 65%; left: 85%; animation-delay: 1.5s; background: rgba(214, 234, 255, 0.3); }
+        .shape-3 { width: 160px; height: 160px; top: 35%; left: 75%; animation-delay: 2.5s; background: rgba(230, 214, 255, 0.3); }
+        .shape-4 { width: 70px; height: 70px; top: 80%; left: 20%; animation-delay: 4s; background: rgba(255, 232, 214, 0.3); }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(8deg); }
+        }
         
         footer {
             background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
-            margin-top: 4rem;
+            margin-top: 5rem;
+            border-top-left-radius: 40px;
+            border-top-right-radius: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-pink) 0%, var(--accent-blue) 100%);
+        }
+        
+        .form-text {
+            color: #888;
+            font-size: 0.9rem;
+            padding-left: 5px;
+        }
+        
+        .text-muted {
+            color: #666 !important;
+        }
+        
+        .alert-link {
+            color: var(--accent-blue) !important;
+            font-weight: 600;
+        }
+        
+        .alert-link:hover {
+            color: var(--accent-purple) !important;
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--pastel-pink) 0%, var(--pastel-blue) 100%);
+            color: white;
+        }
+        
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+        }
+        
+        .input-group-text {
+            background: linear-gradient(135deg, var(--pastel-pink) 0%, var(--soft-pink) 100%);
+            border: 2px solid var(--pastel-pink);
+            border-right: none;
+            color: var(--accent-pink);
+            font-weight: 500;
         }
     </style>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
             <a class="navbar-brand fw-bold" href="index.php">
                 <i class="fas fa-search me-2"></i>UEP Lost & Found Hub
@@ -345,7 +494,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <?php if ($admin_created): ?>
                 <div class="alert system-alert mb-4">
                     <div class="d-flex align-items-center">
-                        <i class="fas fa-check-circle fa-2x text-success me-3"></i>
+                        <i class="fas fa-check-circle fa-2x me-3"></i>
                         <div>
                             <h6 class="mb-1 fw-bold">System Ready</h6>
                             <p class="mb-0">Admin account has been initialized. You can now log in with administrator credentials.</p>
@@ -357,29 +506,29 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <!-- Three Feature Boxes - No animations -->
                 <div class="row mb-5">
                     <div class="col-md-4 mb-4">
-                        <div class="card feature-card text-center p-4 h-100">
+                        <div class="feature-card text-center">
                             <div class="feature-icon">
                                 <i class="fas fa-shield-alt text-white fa-2x"></i>
                             </div>
-                            <h5 class="fw-bold">Secure Access</h5>
+                            <h5 class="fw-bold mb-3">Secure Access</h5>
                             <p class="text-muted">Protected login with encrypted credentials and session management</p>
                         </div>
                     </div>
                     <div class="col-md-4 mb-4">
-                        <div class="card feature-card text-center p-4 h-100">
+                        <div class="feature-card text-center">
                             <div class="feature-icon">
                                 <i class="fas fa-bolt text-white fa-2x"></i>
                             </div>
-                            <h5 class="fw-bold">Quick Access</h5>
+                            <h5 class="fw-bold mb-3">Quick Access</h5>
                             <p class="text-muted">Fast and responsive login system with instant redirection</p>
                         </div>
                     </div>
                     <div class="col-md-4 mb-4">
-                        <div class="card feature-card text-center p-4 h-100">
+                        <div class="feature-card text-center">
                             <div class="feature-icon">
                                 <i class="fas fa-user-cog text-white fa-2x"></i>
                             </div>
-                            <h5 class="fw-bold">Role-Based Access</h5>
+                            <h5 class="fw-bold mb-3">Role-Based Access</h5>
                             <p class="text-muted">Different interfaces for students and administrators</p>
                         </div>
                     </div>
@@ -387,9 +536,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
                 <!-- Login Card -->
                 <div class="card mb-5">
-                    <div class="card-header text-white text-center">
+                    <div class="card-header text-center">
                         <h3 class="mb-2"><i class="fas fa-sign-in-alt me-2"></i>User Login</h3>
-                        <p class="mb-0 opacity-75">Enter your credentials to access your account</p>
+                        <p class="mb-0 opacity-90">Enter your credentials to access your account</p>
                     </div>
                     <div class="card-body p-5">
                         <?php if (isset($error)): ?>
@@ -413,10 +562,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             <div class="mb-4">
                                 <label for="email" class="form-label">Email Address</label>
                                 <div class="input-group">
-                                    <span class="input-group-text bg-light border-end-0">
-                                        <i class="fas fa-envelope text-muted"></i>
+                                    <span class="input-group-text">
+                                        <i class="fas fa-envelope"></i>
                                     </span>
-                                    <input type="email" class="form-control border-start-0" id="email" name="email" 
+                                    <input type="email" class="form-control" id="email" name="email" 
                                            value="<?php echo isset($_POST['email']) ? htmlspecialchars($_POST['email']) : ''; ?>" 
                                            required placeholder="Enter your email address">
                                 </div>
@@ -426,10 +575,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                 <label for="password" class="form-label">Password</label>
                                 <div class="password-input-group">
                                     <div class="input-group">
-                                        <span class="input-group-text bg-light border-end-0">
-                                            <i class="fas fa-lock text-muted"></i>
+                                        <span class="input-group-text">
+                                            <i class="fas fa-lock"></i>
                                         </span>
-                                        <input type="password" class="form-control border-start-0 pe-5" id="password" name="password" 
+                                        <input type="password" class="form-control pe-5" id="password" name="password" 
                                                required placeholder="Enter your password">
                                     </div>
                                     <button type="button" class="password-toggle" id="passwordToggle">
@@ -460,7 +609,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <!-- Admin Note -->
                         <div class="text-center mt-4">
                             <div class="alert alert-light border">
-                                <i class="fas fa-info-circle text-primary me-2"></i>
+                                <i class="fas fa-info-circle me-2" style="color: var(--accent-blue);"></i>
                                 <small class="text-muted">
                                     <strong>Administrators:</strong> Use your system credentials to access the admin panel with enhanced privileges.
                                 </small>
@@ -482,12 +631,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 </div>
                 <div class="modal-body">
                     <div class="text-center mb-4">
-                        <i class="fas fa-lock fa-3x text-primary mb-3"></i>
+                        <i class="fas fa-lock fa-3x mb-3" style="color: var(--accent-purple);"></i>
                         <h6>Need help with your password?</h6>
                     </div>
                     <p>If you've forgotten your password, please contact the system administrator for assistance.</p>
-                    <div class="alert alert-info">
-                        <i class="fas fa-info-circle me-2"></i>
+                    <div class="alert alert-light">
+                        <i class="fas fa-info-circle me-2" style="color: var(--accent-blue);"></i>
                         <strong>For administrators:</strong> Ensure you're using the correct system credentials provided during setup.
                     </div>
                 </div>
@@ -506,7 +655,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <div class="col-lg-8">
                     <h5 class="mb-3">UEP Lost & Found Hub</h5>
                     <p class="mb-4 opacity-75">A secure platform for managing lost and found items within the university campus</p>
-                    <p>&copy; 2024 University Lost and Found System. All rights reserved.</p>
+                    <p>&copy; 2025 University Lost and Found System. All rights reserved.</p>
                 </div>
             </div>
         </div>

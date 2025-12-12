@@ -378,65 +378,101 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         :root {
-            --primary: #2c3e50;
-            --secondary: #34495e;
-            --accent: #3498db;
-            --success: #27ae60;
-            --warning: #f39c12;
-            --danger: #e74c3c;
-            --info: #17a2b8;
+            --pastel-pink: #ffd6e7;
+            --pastel-blue: #d6f0ff;
+            --soft-pink: #ffb6d9;
+            --soft-blue: #a8d8ff;
+            --medium-pink: #ff85b3;
+            --medium-blue: #5dade2;
+            --dark-pink: #d81b60;
+            --dark-blue: #1565c0;
+            --light-gray: #f8f9fa;
+            --chart-pink: #ff99c8;
+            --chart-blue: #6ec6ff;
+            --chart-green: #80cbc4;
+            --chart-yellow: #ffd54f;
+            --chart-purple: #ce93d8;
+            --analytics-bg: rgba(255, 255, 255, 0.95);
+            --gradient-pink-blue: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
         }
         
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--pastel-pink) 0%, var(--pastel-blue) 100%);
             min-height: 100vh;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #555;
         }
         
         .admin-container {
-            background: rgba(255, 255, 255, 0.98);
+            background: var(--analytics-bg);
             border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             margin-top: 2rem;
             margin-bottom: 2rem;
+            overflow: hidden;
+            border: 1px solid rgba(255, 182, 217, 0.3);
         }
         
         .stats-card {
             border: none;
             border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
             transition: all 0.3s ease;
-            border-left: 4px solid var(--accent);
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border-left: 4px solid var(--medium-pink);
+            height: 100%;
         }
         
         .stats-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.15);
+            border-color: var(--dark-pink);
         }
         
         .chart-container {
             background: white;
             border-radius: 12px;
             padding: 1.5rem;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
             margin-bottom: 1.5rem;
             height: 100%;
+            border: 1px solid rgba(255, 182, 217, 0.3);
+        }
+        
+        .chart-container:hover {
+            box-shadow: 0 5px 15px rgba(216, 27, 96, 0.1);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
         }
         
         .stats-number {
-            font-size: 2rem;
+            font-size: 1.8rem;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
+            background: linear-gradient(135deg, var(--medium-pink), var(--medium-blue));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         
         .analytics-header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
+            color: var(--dark-blue);
             padding: 2rem;
             border-radius: 15px 15px 0 0;
             margin: -1.5rem -1.5rem 2rem -1.5rem;
+            border-bottom: 2px solid var(--medium-pink);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .analytics-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+            border-radius: 50%;
         }
         
         .metric-card {
@@ -447,7 +483,18 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
         .metric-icon {
             font-size: 2.5rem;
             margin-bottom: 1rem;
-            opacity: 0.8;
+            opacity: 0.9;
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            width: 60px;
+            height: 60px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 182, 217, 0.1);
+            border-radius: 50%;
+            border: 2px solid rgba(255, 182, 217, 0.3);
         }
         
         .report-form {
@@ -456,29 +503,331 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
             padding: 1.5rem;
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
             margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 182, 217, 0.3);
+        }
+        
+        .nav-tabs {
+            border-bottom: 2px solid rgba(255, 182, 217, 0.3);
         }
         
         .nav-tabs .nav-link.active {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
+            background: linear-gradient(135deg, var(--medium-pink), var(--medium-blue));
+            color: white !important;
             border: none;
+            border-radius: 8px 8px 0 0;
+            font-weight: 600;
+            box-shadow: 0 -4px 8px rgba(216, 27, 96, 0.2);
+            border-bottom: 2px solid var(--dark-pink);
         }
         
         .nav-tabs .nav-link {
-            color: var(--primary);
+            color: var(--dark-blue) !important;
             font-weight: 500;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px 8px 0 0;
+            margin-right: 0.5rem;
+            background: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tabs .nav-link:hover:not(.active) {
+            background: linear-gradient(135deg, rgba(255, 182, 217, 0.3), rgba(168, 216, 255, 0.3));
+            color: var(--dark-pink) !important;
+            transform: translateY(-2px);
         }
         
         .table th {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
+            color: var(--dark-blue);
+            border: none;
+            font-weight: 600;
+            padding: 1rem;
+        }
+        
+        .table td {
+            padding: 0.8rem;
+            vertical-align: middle;
+            border-color: #f8f9fa;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .badge {
+            font-weight: 500;
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .bg-primary {
+            background: linear-gradient(135deg, var(--medium-blue), var(--chart-blue)) !important;
+            color: #01579b !important;
+        }
+        
+        .bg-success {
+            background: linear-gradient(135deg, #81c784, #a5d6a7) !important;
+            color: #2e7d32 !important;
+        }
+        
+        .bg-info {
+            background: linear-gradient(135deg, var(--chart-blue), var(--soft-blue)) !important;
+            color: #01579b !important;
+        }
+        
+        .bg-warning {
+            background: linear-gradient(135deg, #ffb74d, #ffcc80) !important;
+            color: #d35400 !important;
+        }
+        
+        .bg-danger {
+            background: linear-gradient(135deg, var(--medium-pink), var(--soft-pink)) !important;
+            color: var(--dark-pink) !important;
+        }
+        
+        .btn {
+            border-radius: 8px;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--medium-blue), var(--chart-blue));
+            border-color: var(--medium-blue);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--dark-blue), var(--medium-blue));
+            border-color: var(--dark-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(21, 101, 192, 0.3);
+        }
+        
+        .btn-outline-light {
+            color: var(--dark-blue);
+            border-color: var(--medium-blue);
+            background: transparent;
+        }
+        
+        .btn-outline-light:hover {
+            background: linear-gradient(135deg, var(--medium-blue), var(--chart-blue));
+            border-color: var(--medium-blue);
+            color: white;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue)) !important;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-bottom: 2px solid rgba(255, 133, 179, 0.3);
+        }
+        
+        .navbar-brand {
+            color: var(--dark-blue) !important;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--medium-pink);
+        }
+        
+        .nav-link {
+            color: var(--dark-blue) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            border-radius: 6px;
+            margin: 0 0.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link.active {
+            color: white !important;
+            background: linear-gradient(135deg, var(--medium-pink), var(--medium-blue));
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(216, 27, 96, 0.3);
+        }
+        
+        .nav-link:hover:not(.active) {
+            color: var(--medium-pink) !important;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .text-warning {
+            color: var(--dark-pink) !important;
+            background: rgba(255, 182, 217, 0.2);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            border-left: 3px solid var(--dark-pink);
+        }
+        
+        .text-muted {
+            color: #777 !important;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
+            color: var(--dark-blue);
+            font-weight: 500;
+            border-top: 2px solid rgba(255, 133, 179, 0.3);
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .form-control, .form-select {
+            border: 1px solid rgba(168, 216, 255, 0.5);
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 8px;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--medium-pink);
+            box-shadow: 0 0 0 0.25rem rgba(255, 133, 179, 0.25);
+            background: white;
+        }
+        
+        .progress {
+            height: 8px;
+            background-color: rgba(255, 214, 231, 0.3);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--medium-pink), var(--medium-blue));
+        }
+        
+        .list-group-item {
+            border: 1px solid rgba(255, 182, 217, 0.2);
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .list-group-item:hover {
+            background: linear-gradient(135deg, rgba(255, 214, 231, 0.2), rgba(214, 240, 255, 0.2));
+            transform: translateX(5px);
+            border-color: var(--medium-pink);
+        }
+        
+        .table-hover tbody tr:hover {
+            background-color: rgba(255, 182, 217, 0.15) !important;
+            transform: scale(1.005);
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 8px rgba(216, 27, 96, 0.05);
+        }
+        
+        /* Admin Analytics Dashboard Styles */
+        .admin-analytics-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 214, 231, 0.2));
+            border: 2px solid rgba(255, 182, 217, 0.2);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-analytics-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(216, 27, 96, 0.15);
+            border-color: var(--soft-pink);
+        }
+        
+        .admin-metric {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--medium-pink), var(--dark-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0.5rem 0;
+        }
+        
+        .admin-metric-label {
+            color: var(--dark-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .insight-badge {
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
+            color: var(--dark-blue);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            border: 1px solid rgba(255, 182, 217, 0.3);
+        }
+        
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .trend-indicator {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+        }
+        
+        .trend-up {
+            background: linear-gradient(135deg, rgba(129, 199, 132, 0.2), rgba(165, 214, 167, 0.2));
+            color: #2e7d32;
+        }
+        
+        .trend-down {
+            background: linear-gradient(135deg, rgba(239, 154, 154, 0.2), rgba(229, 115, 115, 0.2));
+            color: #c62828;
+        }
+        
+        .export-button {
+            background: linear-gradient(135deg, var(--medium-blue), var(--chart-blue));
             color: white;
             border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .export-button:hover {
+            background: linear-gradient(135deg, var(--dark-blue), var(--medium-blue));
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(21, 101, 192, 0.3);
+        }
+        
+        .data-card {
+            background: white;
+            border-left: 4px solid var(--medium-pink);
+            border-radius: 8px;
+            padding: 1.2rem;
+            margin: 0.5rem 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .data-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(216, 27, 96, 0.1);
         }
     </style>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, var(--primary), var(--secondary));">
+    <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
             <a class="navbar-brand fw-bold" href="index.php">
                 <i class="fas fa-search me-2"></i>UEP Lost & Found
@@ -547,7 +896,7 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                             <div class="col-md-2 col-6 mb-3">
                                 <div class="card stats-card h-100">
                                     <div class="card-body text-center metric-card">
-                                        <i class="fas fa-users metric-icon text-primary"></i>
+                                        <i class="fas fa-users metric-icon"></i>
                                         <div class="stats-number"><?php echo $stats['total_users']; ?></div>
                                         <p class="text-muted small mb-0">Total Users</p>
                                         <small class="text-success">
@@ -559,7 +908,7 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                             <div class="col-md-2 col-6 mb-3">
                                 <div class="card stats-card h-100">
                                     <div class="card-body text-center metric-card">
-                                        <i class="fas fa-boxes metric-icon text-success"></i>
+                                        <i class="fas fa-boxes metric-icon"></i>
                                         <div class="stats-number"><?php echo $stats['total_items']; ?></div>
                                         <p class="text-muted small mb-0">Total Items</p>
                                         <small class="text-info">
@@ -571,7 +920,7 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                             <div class="col-md-2 col-6 mb-3">
                                 <div class="card stats-card h-100">
                                     <div class="card-body text-center metric-card">
-                                        <i class="fas fa-hand-holding-heart metric-icon text-info"></i>
+                                        <i class="fas fa-hand-holding-heart metric-icon"></i>
                                         <div class="stats-number"><?php echo $stats['total_claims']; ?></div>
                                         <p class="text-muted small mb-0">Total Claims</p>
                                         <small class="text-warning">
@@ -583,7 +932,7 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                             <div class="col-md-2 col-6 mb-3">
                                 <div class="card stats-card h-100">
                                     <div class="card-body text-center metric-card">
-                                        <i class="fas fa-trophy metric-icon text-warning"></i>
+                                        <i class="fas fa-trophy metric-icon"></i>
                                         <div class="stats-number"><?php echo $stats['recovery_rate']; ?>%</div>
                                         <p class="text-muted small mb-0">Recovery Rate</p>
                                         <small class="text-success">
@@ -595,7 +944,7 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                             <div class="col-md-2 col-6 mb-3">
                                 <div class="card stats-card h-100">
                                     <div class="card-body text-center metric-card">
-                                        <i class="fas fa-chart-pie metric-icon text-danger"></i>
+                                        <i class="fas fa-chart-pie metric-icon"></i>
                                         <div class="stats-number"><?php echo count($category_data); ?></div>
                                         <p class="text-muted small mb-0">Categories</p>
                                         <small class="text-primary">
@@ -607,7 +956,7 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                             <div class="col-md-2 col-6 mb-3">
                                 <div class="card stats-card h-100">
                                     <div class="card-body text-center metric-card">
-                                        <i class="fas fa-map-marker-alt metric-icon text-secondary"></i>
+                                        <i class="fas fa-map-marker-alt metric-icon"></i>
                                         <div class="stats-number"><?php echo count($location_data); ?></div>
                                         <p class="text-muted small mb-0">Locations</p>
                                         <small class="text-info">
@@ -622,8 +971,8 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                         <div class="row mb-4">
                             <div class="col-md-6 mb-4">
                                 <div class="chart-container">
-                                    <h5 class="fw-bold mb-3">
-                                        <i class="fas fa-chart-line me-2 text-primary"></i>Monthly Activity
+                                    <h5 class="fw-bold mb-3" style="color: var(--dark-blue);">
+                                        <i class="fas fa-chart-line me-2" style="color: var(--medium-pink);"></i>Monthly Activity
                                     </h5>
                                     <canvas id="monthlyChart" height="250"></canvas>
                                 </div>
@@ -631,8 +980,8 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                             
                             <div class="col-md-6 mb-4">
                                 <div class="chart-container">
-                                    <h5 class="fw-bold mb-3">
-                                        <i class="fas fa-chart-pie me-2 text-success"></i>Category Distribution
+                                    <h5 class="fw-bold mb-3" style="color: var(--dark-blue);">
+                                        <i class="fas fa-chart-pie me-2" style="color: var(--medium-pink);"></i>Category Distribution
                                     </h5>
                                     <canvas id="categoryChart" height="250"></canvas>
                                 </div>
@@ -643,8 +992,8 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                         <div class="row mb-4">
                             <div class="col-md-6 mb-4">
                                 <div class="chart-container">
-                                    <h5 class="fw-bold mb-3">
-                                        <i class="fas fa-chart-bar me-2 text-info"></i>Item Status Distribution
+                                    <h5 class="fw-bold mb-3" style="color: var(--dark-blue);">
+                                        <i class="fas fa-chart-bar me-2" style="color: var(--medium-pink);"></i>Item Status Distribution
                                     </h5>
                                     <canvas id="statusChart" height="250"></canvas>
                                 </div>
@@ -652,8 +1001,8 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                             
                             <div class="col-md-6 mb-4">
                                 <div class="chart-container">
-                                    <h5 class="fw-bold mb-3">
-                                        <i class="fas fa-hand-holding-heart me-2 text-warning"></i>Claim Statistics
+                                    <h5 class="fw-bold mb-3" style="color: var(--dark-blue);">
+                                        <i class="fas fa-hand-holding-heart me-2" style="color: var(--medium-pink);"></i>Claim Statistics
                                     </h5>
                                     <canvas id="claimChart" height="250"></canvas>
                                 </div>
@@ -664,8 +1013,8 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                         <div class="row">
                             <div class="col-md-6 mb-4">
                                 <div class="chart-container">
-                                    <h5 class="fw-bold mb-3">
-                                        <i class="fas fa-users me-2 text-primary"></i>Top Active Users
+                                    <h5 class="fw-bold mb-3" style="color: var(--dark-blue);">
+                                        <i class="fas fa-users me-2" style="color: var(--medium-pink);"></i>Top Active Users
                                     </h5>
                                     <div class="table-responsive">
                                         <table class="table table-sm table-hover">
@@ -697,8 +1046,8 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
 
                             <div class="col-md-6 mb-4">
                                 <div class="chart-container">
-                                    <h5 class="fw-bold mb-3">
-                                        <i class="fas fa-map-marker-alt me-2 text-success"></i>Popular Locations
+                                    <h5 class="fw-bold mb-3" style="color: var(--dark-blue);">
+                                        <i class="fas fa-map-marker-alt me-2" style="color: var(--medium-pink);"></i>Popular Locations
                                     </h5>
                                     <div class="table-responsive">
                                         <table class="table table-sm table-hover">
@@ -719,7 +1068,7 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                                                     <td>
                                                         <div class="d-flex align-items-center">
                                                             <div class="progress flex-grow-1 me-2" style="height: 6px;">
-                                                                <div class="progress-bar bg-success" style="width: <?php echo $percentage; ?>%"></div>
+                                                                <div class="progress-bar" style="width: <?php echo $percentage; ?>%"></div>
                                                             </div>
                                                             <small class="text-muted"><?php echo $percentage; ?>%</small>
                                                         </div>
@@ -739,13 +1088,13 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                         <div class="row">
                             <div class="col-md-8">
                                 <div class="report-form">
-                                    <h4 class="fw-bold mb-4">
-                                        <i class="fas fa-cogs me-2"></i>Report Generator
+                                    <h4 class="fw-bold mb-4" style="color: var(--dark-blue);">
+                                        <i class="fas fa-cogs me-2" style="color: var(--medium-pink);"></i>Report Generator
                                     </h4>
                                     <form method="POST" action="">
                                         <div class="row mb-3">
                                             <div class="col-md-6">
-                                                <label class="form-label fw-bold">Report Type</label>
+                                                <label class="form-label fw-bold" style="color: var(--dark-blue);">Report Type</label>
                                                 <select class="form-select" name="report_type" required>
                                                     <option value="user_activity">User Activity Report</option>
                                                     <option value="item_statistics">Item Statistics Report</option>
@@ -754,7 +1103,7 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                                                 </select>
                                             </div>
                                             <div class="col-md-6">
-                                                <label class="form-label fw-bold">Export Format</label>
+                                                <label class="form-label fw-bold" style="color: var(--dark-blue);">Export Format</label>
                                                 <select class="form-select" name="format" required>
                                                     <option value="csv">CSV Format</option>
                                                     <option value="pdf">PDF Format</option>
@@ -764,18 +1113,18 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                                         
                                         <div class="row mb-3">
                                             <div class="col-md-6">
-                                                <label class="form-label fw-bold">Start Date</label>
+                                                <label class="form-label fw-bold" style="color: var(--dark-blue);">Start Date</label>
                                                 <input type="date" class="form-control" name="start_date" value="<?php echo date('Y-m-01'); ?>" required>
                                             </div>
                                             <div class="col-md-6">
-                                                <label class="form-label fw-bold">End Date</label>
+                                                <label class="form-label fw-bold" style="color: var(--dark-blue);">End Date</label>
                                                 <input type="date" class="form-control" name="end_date" value="<?php echo date('Y-m-t'); ?>" required>
                                             </div>
                                         </div>
                                         
                                         <div class="mb-3">
                                             <small class="text-muted">
-                                                <i class="fas fa-info-circle me-1"></i>
+                                                <i class="fas fa-info-circle me-1" style="color: var(--medium-blue);"></i>
                                                 Select the report type, date range, and export format to generate your report.
                                             </small>
                                         </div>
@@ -789,24 +1138,24 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                             
                             <div class="col-md-4">
                                 <div class="chart-container">
-                                    <h5 class="fw-bold mb-3">
-                                        <i class="fas fa-lightbulb me-2 text-warning"></i>Report Types
+                                    <h5 class="fw-bold mb-3" style="color: var(--dark-blue);">
+                                        <i class="fas fa-lightbulb me-2" style="color: var(--medium-pink);"></i>Report Types
                                     </h5>
                                     <div class="list-group">
-                                        <div class="list-group-item border-0">
-                                            <h6 class="fw-bold text-primary">User Activity</h6>
+                                        <div class="list-group-item">
+                                            <h6 class="fw-bold" style="color: var(--medium-blue);">User Activity</h6>
                                             <small class="text-muted">Detailed user engagement and activity metrics</small>
                                         </div>
-                                        <div class="list-group-item border-0">
-                                            <h6 class="fw-bold text-success">Item Statistics</h6>
+                                        <div class="list-group-item">
+                                            <h6 class="fw-bold" style="color: #81c784;">Item Statistics</h6>
                                             <small class="text-muted">Comprehensive item posting and status analysis</small>
                                         </div>
-                                        <div class="list-group-item border-0">
-                                            <h6 class="fw-bold text-info">Claim Analysis</h6>
+                                        <div class="list-group-item">
+                                            <h6 class="fw-bold" style="color: var(--chart-blue);">Claim Analysis</h6>
                                             <small class="text-muted">Claim processing and resolution statistics</small>
                                         </div>
-                                        <div class="list-group-item border-0">
-                                            <h6 class="fw-bold text-warning">System Overview</h6>
+                                        <div class="list-group-item">
+                                            <h6 class="fw-bold" style="color: #ffb74d;">System Overview</h6>
                                             <small class="text-muted">Overall system performance and metrics</small>
                                         </div>
                                     </div>
@@ -819,8 +1168,8 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
         </div>
     </div>
 
-    <footer class="text-center text-white py-3 mt-3">
-        <p class="mb-0 small">&copy; 2024 UEP Lost and Found Hub - Analytics & Reports</p>
+    <footer class="text-center py-3 mt-3">
+        <p class="mb-0 small">&copy; 2025 UEP Lost and Found Hub - Analytics & Reports</p>
     </footer>
 
     <!-- Bootstrap JS -->
@@ -837,26 +1186,29 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                     {
                         label: 'Items Posted',
                         data: <?php echo json_encode(array_column($monthly_data, 'items')); ?>,
-                        borderColor: '#3498db',
-                        backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                        borderColor: '#ff85b3',
+                        backgroundColor: 'rgba(255, 133, 179, 0.1)',
                         tension: 0.4,
-                        fill: true
+                        fill: true,
+                        borderWidth: 3
                     },
                     {
                         label: 'Active Users',
                         data: <?php echo json_encode(array_column($monthly_data, 'users')); ?>,
-                        borderColor: '#27ae60',
-                        backgroundColor: 'rgba(39, 174, 96, 0.1)',
+                        borderColor: '#5dade2',
+                        backgroundColor: 'rgba(93, 173, 226, 0.1)',
                         tension: 0.4,
-                        fill: true
+                        fill: true,
+                        borderWidth: 3
                     },
                     {
                         label: 'Items Claimed',
                         data: <?php echo json_encode(array_column($monthly_data, 'claimed')); ?>,
-                        borderColor: '#f39c12',
-                        backgroundColor: 'rgba(243, 156, 18, 0.1)',
+                        borderColor: '#ffd54f',
+                        backgroundColor: 'rgba(255, 213, 79, 0.1)',
                         tension: 0.4,
-                        fill: true
+                        fill: true,
+                        borderWidth: 3
                     }
                 ]
             },
@@ -865,6 +1217,31 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                 plugins: {
                     legend: {
                         position: 'top',
+                        labels: {
+                            color: '#1565c0',
+                            font: {
+                                size: 12,
+                                weight: '500'
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 182, 217, 0.1)'
+                        },
+                        ticks: {
+                            color: '#1565c0'
+                        }
+                    },
+                    y: {
+                        grid: {
+                            color: 'rgba(168, 216, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#1565c0'
+                        }
                     }
                 }
             }
@@ -879,9 +1256,11 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                 datasets: [{
                     data: <?php echo json_encode(array_column($category_data, 'item_count')); ?>,
                     backgroundColor: [
-                        '#3498db', '#27ae60', '#f39c12', '#e74c3c', '#9b59b6',
-                        '#1abc9c', '#d35400', '#c0392b', '#16a085', '#2980b9'
-                    ]
+                        '#ff85b3', '#5dade2', '#80cbc4', '#ffd54f', '#ce93d8',
+                        '#ff99c8', '#6ec6ff', '#a5d6a7', '#ffcc80', '#b0bec5'
+                    ],
+                    borderWidth: 2,
+                    borderColor: 'white'
                 }]
             },
             options: {
@@ -889,6 +1268,12 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                 plugins: {
                     legend: {
                         position: 'right',
+                        labels: {
+                            color: '#1565c0',
+                            font: {
+                                size: 11
+                            }
+                        }
                     }
                 }
             }
@@ -904,8 +1289,21 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                     label: 'Items',
                     data: <?php echo json_encode(array_column($status_data, 'count')); ?>,
                     backgroundColor: [
-                        '#f39c12', '#e74c3c', '#27ae60', '#3498db', '#95a5a6'
-                    ]
+                        'rgba(255, 133, 179, 0.8)',
+                        'rgba(93, 173, 226, 0.8)',
+                        'rgba(129, 199, 132, 0.8)',
+                        'rgba(255, 213, 79, 0.8)',
+                        'rgba(176, 190, 197, 0.8)'
+                    ],
+                    borderColor: [
+                        '#ff85b3',
+                        '#5dade2',
+                        '#81c784',
+                        '#ffd54f',
+                        '#b0bec5'
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 6
                 }]
             },
             options: {
@@ -913,6 +1311,24 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                 plugins: {
                     legend: {
                         display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            color: 'rgba(255, 182, 217, 0.1)'
+                        },
+                        ticks: {
+                            color: '#1565c0'
+                        }
+                    },
+                    y: {
+                        grid: {
+                            color: 'rgba(168, 216, 255, 0.1)'
+                        },
+                        ticks: {
+                            color: '#1565c0'
+                        }
                     }
                 }
             }
@@ -927,8 +1343,18 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                 datasets: [{
                     data: <?php echo json_encode(array_column($claim_stats, 'count')); ?>,
                     backgroundColor: [
-                        '#27ae60', '#e74c3c', '#f39c12', '#3498db'
-                    ]
+                        'rgba(129, 199, 132, 0.8)',
+                        'rgba(239, 154, 154, 0.8)',
+                        'rgba(255, 213, 79, 0.8)',
+                        'rgba(93, 173, 226, 0.8)'
+                    ],
+                    borderColor: [
+                        '#81c784',
+                        '#ef9a9a',
+                        '#ffd54f',
+                        '#5dade2'
+                    ],
+                    borderWidth: 2
                 }]
             },
             options: {
@@ -936,6 +1362,12 @@ $claim_success_rate = $total_claims > 0 ? round(($approved_claims / $total_claim
                 plugins: {
                     legend: {
                         position: 'bottom',
+                        labels: {
+                            color: '#1565c0',
+                            font: {
+                                size: 11
+                            }
+                        }
                     }
                 }
             }

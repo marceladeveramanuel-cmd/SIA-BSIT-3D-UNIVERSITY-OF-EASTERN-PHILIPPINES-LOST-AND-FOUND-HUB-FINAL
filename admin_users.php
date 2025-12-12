@@ -151,48 +151,54 @@ if ($result) $stats['student_users'] = $result->fetch_assoc()['count'];
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
-            --primary: #2c3e50;
-            --secondary: #34495e;
-            --accent: #3498db;
-            --success: #27ae60;
-            --warning: #f39c12;
-            --danger: #e74c3c;
-            --info: #17a2b8;
+            --pastel-pink: #ffd6e7;
+            --pastel-blue: #d6f0ff;
+            --soft-pink: #ffb6d9;
+            --soft-blue: #a8d8ff;
+            --medium-pink: #ff85b3;
+            --medium-blue: #5dade2;
+            --dark-pink: #d81b60;
+            --dark-blue: #1565c0;
+            --light-gray: #f8f9fa;
         }
         
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, var(--pastel-pink) 0%, var(--pastel-blue) 100%);
             min-height: 100vh;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #555;
         }
         
         .admin-container {
-            background: rgba(255, 255, 255, 0.98);
+            background: rgba(255, 255, 255, 0.95);
             border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
             margin-top: 2rem;
             margin-bottom: 2rem;
+            border: 1px solid rgba(255, 182, 217, 0.3);
         }
         
         .stats-card {
             border: none;
             border-radius: 12px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
             transition: all 0.3s ease;
-            border-left: 4px solid var(--accent);
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            border-left: 4px solid var(--medium-pink);
         }
         
         .stats-card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
         }
         
         .table th {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
+            color: var(--dark-blue);
             border: none;
             font-weight: 600;
             padding: 1rem;
+            border-bottom: 2px solid var(--medium-pink);
         }
         
         .badge {
@@ -201,16 +207,101 @@ if ($result) $stats['student_users'] = $result->fetch_assoc()['count'];
             border-radius: 6px;
         }
         
+        .bg-primary {
+            background-color: var(--medium-blue) !important;
+        }
+        
+        .bg-secondary {
+            background-color: #b0bec5 !important;
+        }
+        
+        .bg-warning {
+            background-color: #ffcc80 !important;
+        }
+        
+        .bg-success {
+            background-color: #a5d6a7 !important;
+        }
+        
+        .bg-info {
+            background-color: #80deea !important;
+        }
+        
+        .bg-danger {
+            background-color: #ef9a9a !important;
+        }
+        
         .btn {
             border-radius: 6px;
             font-weight: 500;
             font-size: 0.8rem;
         }
         
+        .btn-primary {
+            background-color: var(--medium-blue);
+            border-color: var(--medium-blue);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--dark-blue);
+            border-color: var(--dark-blue);
+        }
+        
+        .btn-success {
+            background-color: #81c784;
+            border-color: #66bb6a;
+        }
+        
+        .btn-success:hover {
+            background-color: #66bb6a;
+            border-color: #4caf50;
+        }
+        
+        .btn-danger {
+            background-color: var(--medium-pink);
+            border-color: var(--medium-pink);
+        }
+        
+        .btn-danger:hover {
+            background-color: var(--dark-pink);
+            border-color: var(--dark-pink);
+        }
+        
+        .btn-warning {
+            background-color: #ffb74d;
+            border-color: #ffa726;
+        }
+        
+        .btn-warning:hover {
+            background-color: #ffa726;
+            border-color: #ff9800;
+        }
+        
+        .btn-outline-secondary {
+            color: #757575;
+            border-color: #bdbdbd;
+        }
+        
+        .btn-outline-secondary:hover {
+            background-color: #bdbdbd;
+            border-color: #bdbdbd;
+        }
+        
+        .btn-outline-danger {
+            color: var(--dark-pink);
+            border-color: var(--medium-pink);
+        }
+        
+        .btn-outline-danger:hover {
+            background-color: var(--medium-pink);
+            border-color: var(--medium-pink);
+            color: white;
+        }
+        
         .stats-number {
             font-size: 1.8rem;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
+            background: linear-gradient(135deg, var(--medium-pink), var(--medium-blue));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -219,7 +310,7 @@ if ($result) $stats['student_users'] = $result->fetch_assoc()['count'];
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), var(--primary));
+            background: linear-gradient(135deg, var(--medium-pink), var(--medium-blue));
             display: flex;
             align-items: center;
             justify-content: center;
@@ -229,14 +320,111 @@ if ($result) $stats['student_users'] = $result->fetch_assoc()['count'];
         }
         
         .db-upgrade-card {
-            border-left: 4px solid var(--warning);
-            background: #fff9e6;
+            border-left: 4px solid #ffcc80;
+            background: linear-gradient(135deg, rgba(255, 255, 230, 0.9), rgba(255, 249, 196, 0.9));
+            border: 1px solid rgba(255, 204, 128, 0.5);
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue)) !important;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            color: var(--dark-blue) !important;
+            font-weight: 700;
+        }
+        
+        .nav-link {
+            color: var(--dark-blue) !important;
+            font-weight: 500;
+        }
+        
+        .nav-link.active {
+            color: var(--dark-pink) !important;
+            font-weight: 600;
+        }
+        
+        .nav-link:hover {
+            color: var(--medium-pink) !important;
+        }
+        
+        .text-warning {
+            color: var(--dark-pink) !important;
+        }
+        
+        .alert-success {
+            background-color: rgba(165, 214, 167, 0.9);
+            border-color: #81c784;
+            color: #2e7d32;
+        }
+        
+        .alert-danger {
+            background-color: rgba(239, 154, 154, 0.9);
+            border-color: #e57373;
+            color: #c62828;
+        }
+        
+        .alert-info {
+            background-color: rgba(128, 222, 234, 0.9);
+            border-color: #4dd0e1;
+            color: #006064;
+        }
+        
+        h2 {
+            color: var(--dark-blue);
+        }
+        
+        .text-muted {
+            color: #777 !important;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue));
+            color: var(--dark-blue);
+            font-weight: 500;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-blue)) !important;
+            color: var(--dark-blue) !important;
+            font-weight: 600;
+        }
+        
+        .fa-users, .fa-user-check, .fa-crown, .fa-user-graduate, .fa-users-cog {
+            color: var(--medium-blue);
+        }
+        
+        .fa-tachometer-alt, .fa-boxes, .fa-tags, .fa-crown, .fa-sign-out-alt {
+            color: var(--dark-blue);
+        }
+        
+        .table-hover tbody tr:hover {
+            background-color: rgba(255, 182, 217, 0.1);
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-blue));
+            color: var(--dark-blue);
+        }
+        
+        code {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 1px solid var(--soft-pink);
+        }
+        
+        .fa-database, .fa-wrench, .fa-sync, .fa-info-circle, .fa-external-link-alt {
+            color: var(--medium-blue);
+        }
+        
+        .fa-ban, .fa-check, .fa-trash, .fa-star, .fa-user, .fa-check-circle {
+            color: inherit;
         }
     </style>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, var(--primary), var(--secondary));">
+    <nav class="navbar navbar-expand-lg navbar-dark">
         <div class="container">
             <a class="navbar-brand fw-bold" href="index.php">
                 <i class="fas fa-search me-2"></i>UEP Lost & Found
@@ -270,7 +458,7 @@ if ($result) $stats['student_users'] = $result->fetch_assoc()['count'];
                 <!-- Header -->
                 <div class="d-flex justify-content-between align-items-center mb-4">
                     <div>
-                        <h2 class="fw-bold" style="color: var(--primary);">
+                        <h2 class="fw-bold">
                             <i class="fas fa-users-cog me-2"></i>User Management
                         </h2>
                         <p class="text-muted mb-0">Manage user accounts and permissions</p>
@@ -301,7 +489,7 @@ if ($result) $stats['student_users'] = $result->fetch_assoc()['count'];
                     <div class="card-body">
                         <div class="d-flex align-items-center">
                             <div class="flex-shrink-0">
-                                <i class="fas fa-database fa-2x text-warning"></i>
+                                <i class="fas fa-database fa-2x"></i>
                             </div>
                             <div class="flex-grow-1 ms-3">
                                 <h6 class="card-title mb-1"><i class="fas fa-info-circle me-2"></i>Database Enhancement Available</h6>
@@ -325,7 +513,7 @@ if ($result) $stats['student_users'] = $result->fetch_assoc()['count'];
                     <div class="col-md-3 mb-3">
                         <div class="card stats-card h-100">
                             <div class="card-body text-center p-3">
-                                <i class="fas fa-users fa-lg text-primary mb-2"></i>
+                                <i class="fas fa-users fa-lg mb-2"></i>
                                 <div class="stats-number"><?php echo $stats['total_users']; ?></div>
                                 <p class="text-muted small mb-0">Total Users</p>
                             </div>
@@ -334,7 +522,7 @@ if ($result) $stats['student_users'] = $result->fetch_assoc()['count'];
                     <div class="col-md-3 mb-3">
                         <div class="card stats-card h-100">
                             <div class="card-body text-center p-3">
-                                <i class="fas fa-user-check fa-lg text-success mb-2"></i>
+                                <i class="fas fa-user-check fa-lg mb-2"></i>
                                 <div class="stats-number"><?php echo $stats['active_users']; ?></div>
                                 <p class="text-muted small mb-0">Active</p>
                             </div>
@@ -343,7 +531,7 @@ if ($result) $stats['student_users'] = $result->fetch_assoc()['count'];
                     <div class="col-md-3 mb-3">
                         <div class="card stats-card h-100">
                             <div class="card-body text-center p-3">
-                                <i class="fas fa-crown fa-lg text-warning mb-2"></i>
+                                <i class="fas fa-crown fa-lg mb-2"></i>
                                 <div class="stats-number"><?php echo $stats['admin_users']; ?></div>
                                 <p class="text-muted small mb-0">Admins</p>
                             </div>
@@ -352,7 +540,7 @@ if ($result) $stats['student_users'] = $result->fetch_assoc()['count'];
                     <div class="col-md-3 mb-3">
                         <div class="card stats-card h-100">
                             <div class="card-body text-center p-3">
-                                <i class="fas fa-user-graduate fa-lg text-info mb-2"></i>
+                                <i class="fas fa-user-graduate fa-lg mb-2"></i>
                                 <div class="stats-number"><?php echo $stats['student_users']; ?></div>
                                 <p class="text-muted small mb-0">Students</p>
                             </div>
@@ -362,7 +550,7 @@ if ($result) $stats['student_users'] = $result->fetch_assoc()['count'];
 
                 <!-- Users Table -->
                 <div class="card">
-                    <div class="card-header text-white" style="background: linear-gradient(135deg, var(--info), #138496);">
+                    <div class="card-header">
                         <h5 class="mb-0"><i class="fas fa-list me-2"></i>All Users</h5>
                     </div>
                     <div class="card-body">
@@ -523,8 +711,8 @@ if ($result) $stats['student_users'] = $result->fetch_assoc()['count'];
         </div>
     </div>
 
-    <footer class="text-center text-white py-3 mt-3">
-        <p class="mb-0 small">&copy; 2024 UEP Lost and Found Hub - User Management</p>
+    <footer class="text-center py-3 mt-3">
+        <p class="mb-0 small">&copy; 2025 UEP Lost and Found Hub - User Management</p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
